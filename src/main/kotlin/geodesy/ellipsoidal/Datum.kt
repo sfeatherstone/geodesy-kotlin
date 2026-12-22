@@ -32,13 +32,16 @@ public data class Datum(val name: String, val ellipsoid: Ellipsoid, val fromWgs8
      */
     public companion object {
         /** European Datum 1950. */
+        @JvmField
         public val ED50: Datum =
             Datum("ED50", Ellipsoid.INTL_1924, HelmertTransform(89.5, 93.8, 123.1, -1.2, 0.0, 0.0, 0.156))
 
         /** European Terrestrial Reference System 1989; equal to WGS84 here, which is right to about 1 metre. */
+        @JvmField
         public val ETRS89: Datum = Datum("ETRS89", Ellipsoid.GRS80, HelmertTransform(0.0, 0.0, 0.0))
 
         /** Ireland 1975. */
+        @JvmField
         public val IRL_1975: Datum = Datum(
             "Irl1975",
             Ellipsoid.AIRY_MODIFIED,
@@ -46,9 +49,11 @@ public data class Datum(val name: String, val ellipsoid: Ellipsoid, val fromWgs8
         )
 
         /** North American Datum 1927. */
+        @JvmField
         public val NAD27: Datum = Datum("NAD27", Ellipsoid.CLARKE_1866, HelmertTransform(8.0, -160.0, -176.0))
 
         /** North American Datum 1983. */
+        @JvmField
         public val NAD83: Datum = Datum(
             "NAD83",
             Ellipsoid.GRS80,
@@ -56,9 +61,11 @@ public data class Datum(val name: String, val ellipsoid: Ellipsoid, val fromWgs8
         )
 
         /** Nouvelle Triangulation Française. */
+        @JvmField
         public val NTF: Datum = Datum("NTF", Ellipsoid.CLARKE_1880_IGN, HelmertTransform(168.0, 60.0, -320.0))
 
         /** Ordnance Survey Great Britain 1936. */
+        @JvmField
         public val OSGB36: Datum = Datum(
             "OSGB36",
             Ellipsoid.AIRY_1830,
@@ -66,19 +73,24 @@ public data class Datum(val name: String, val ellipsoid: Ellipsoid, val fromWgs8
         )
 
         /** Potsdam (Rauenberg) datum. */
+        @JvmField
         public val POTSDAM: Datum =
             Datum("Potsdam", Ellipsoid.BESSEL_1841, HelmertTransform(-582.0, -105.0, -414.0, -8.3, 1.04, 0.35, -3.08))
 
+        @JvmField
         public val TOKYO_JAPAN: Datum =
             Datum("TokyoJapan", Ellipsoid.BESSEL_1841, HelmertTransform(148.0, -507.0, -685.0))
 
         /** World Geodetic System 1972. */
+        @JvmField
         public val WGS72: Datum = Datum("WGS72", Ellipsoid.WGS72, HelmertTransform(0.0, 0.0, -4.5, -0.22, rz = 0.554))
 
         /** World Geodetic System 1984, as used by GPS. */
+        @JvmField
         public val WGS84: Datum = Datum("WGS84", Ellipsoid.WGS84, HelmertTransform(0.0, 0.0, 0.0))
 
         /** All of the datums defined here. */
+        @JvmStatic
         public val entries: List<Datum> =
             listOf(ED50, ETRS89, IRL_1975, NAD27, NAD83, NTF, OSGB36, POTSDAM, TOKYO_JAPAN, WGS72, WGS84)
     }
@@ -95,7 +107,7 @@ public data class Datum(val name: String, val ellipsoid: Ellipsoid, val fromWgs8
  * @param ry Rotation about y axis in arcseconds.
  * @param rz Rotation about z axis in arcseconds.
  */
-public data class HelmertTransform(
+public data class HelmertTransform @JvmOverloads constructor(
     val tx: Double,
     val ty: Double,
     val tz: Double,
@@ -116,6 +128,7 @@ public data class HelmertTransform(
 }
 
 /** Applies a Helmert transformation, with shift in metres and (small) rotations in radians. */
+@JvmSynthetic
 internal fun helmert(v: Vector3d, shift: Vector3d, scale: Double, rotation: Vector3d) = Vector3d(
     shift.x + v.x * scale - v.y * rotation.z + v.z * rotation.y,
     shift.y + v.x * rotation.z + v.y * scale - v.z * rotation.x,

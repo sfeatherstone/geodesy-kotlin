@@ -44,6 +44,7 @@ internal class FrameTransform(
 }
 
 /** The transformations to apply in turn, to convert between two frames. */
+@JvmSynthetic
 internal fun frameTransforms(from: ReferenceFrame, to: ReferenceFrame): List<FrameTransform> {
     if ((from.isItrf && to.isWgs84) || (from.isWgs84 && to.isItrf)) return emptyList()
     return route(from.inTable, to.inTable)
@@ -97,6 +98,7 @@ private fun params(tx: Double, ty: Double, tz: Double, s: Double, rx: Double, ry
  *   coordinate axes” rather than the more conventional “position around the coordinate axes”)
  */
 //                 tx(mm)   ty(mm)   tz(mm)   s(ppb)  rx(mas)  ry(mas)  rz(mas)
+@get:JvmSynthetic
 internal val frameTransforms: List<FrameTransform> = listOf(
     transform(
         "ITRF2014",

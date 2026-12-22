@@ -7,7 +7,8 @@
  *
  * On a sphere, an n-vector is equivalent to a normalised (ECEF) cartesian coordinate.
  */
-@file:JvmName("Nvectors")
+@file:JvmName("NvectorSpherical")
+@file:JvmMultifileClass
 
 package geodesy.nvector
 
@@ -21,11 +22,13 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
+@get:JvmSynthetic
 internal val NORTH_POLE = Vector3d(0.0, 0.0, 1.0)
 
 /** The n-vector at this point: a unit vector normal to the earth’s surface. */
 public fun LatLon.toNvector(): Vector3d = nvector(lat, lon)
 
+@JvmSynthetic
 internal fun nvector(lat: Double, lon: Double): Vector3d {
     val φ = lat.toRadians()
     val λ = lon.toRadians()
@@ -39,6 +42,7 @@ public fun Vector3d.toLatLon(): LatLon {
     return LatLon(lat, lon)
 }
 
+@JvmSynthetic
 internal fun Vector3d.toDegreesLatLon(): Pair<Double, Double> {
     // tanφ = z / √(x²+y²), tanλ = y / x
     val φ = atan2(z, sqrt(x * x + y * y))

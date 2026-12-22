@@ -1,3 +1,6 @@
+@file:JvmName("Geodesy")
+@file:JvmMultifileClass
+
 package geodesy
 
 import geodesy.internal.requireFinite

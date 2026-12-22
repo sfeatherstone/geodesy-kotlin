@@ -1,3 +1,6 @@
+@file:JvmName("Grid")
+@file:JvmMultifileClass
+
 package geodesy.grid
 
 import geodesy.ellipsoidal.Datum
@@ -82,6 +85,7 @@ public data class OsGridRef(val easting: Double, val northing: Double) {
     }
 
     /** Converts to latitude and longitude, in the given [datum]. */
+    @JvmOverloads
     public fun toGeodeticPoint(datum: Datum = Datum.WGS84): GeodeticPoint = with(NationalGrid) {
         val E = easting
         val N = northing
@@ -131,6 +135,7 @@ public data class OsGridRef(val easting: Double, val northing: Double) {
      * @param digits Number of digits for easting and northing together: an even number from 2 to 16, for a square of
      *   10 km down to 1 mm. Coordinates are truncated, not rounded, to give the square that contains the position.
      */
+    @JvmOverloads
     public fun format(digits: Int = 10): String {
         require(digits in 2..16 && digits % 2 == 0) { "invalid number of digits ‘$digits’" }
 
@@ -166,9 +171,11 @@ public data class OsGridRef(val easting: Double, val northing: Double) {
          *
          * @throws IllegalArgumentException if [text] is not a valid grid reference.
          */
+        @JvmStatic
         public fun parse(text: String): OsGridRef = parsing("grid reference", text) { parseOrNull(text) }
 
         /** As [parse], but returns null if [text] is not a valid grid reference. */
+        @JvmStatic
         public fun parseOrNull(text: String): OsGridRef? {
             val reference = text.trim().uppercase()
             numeric.matchEntire(reference)?.destructured?.let { (e, n) ->

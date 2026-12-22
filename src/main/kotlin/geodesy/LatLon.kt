@@ -1,3 +1,6 @@
+@file:JvmName("Geodesy")
+@file:JvmMultifileClass
+
 package geodesy
 
 import geodesy.internal.EPSILON
@@ -55,6 +58,7 @@ public class LatLon(lat: Double, lon: Double) {
     public operator fun component2(): Double = lon
 
     /** Whether [other] has the same latitude and longitude to within [toleranceDegrees]. */
+    @JvmOverloads
     public fun isCloseTo(other: LatLon, toleranceDegrees: Double = 1e-9): Boolean =
         abs(lat - other.lat) <= toleranceDegrees && abs(Dms.wrap180(lon - other.lon)) <= toleranceDegrees
 
@@ -63,6 +67,7 @@ public class LatLon(lat: Double, lon: Double) {
         abs(lat - other.lat) <= EPSILON && abs(lon - other.lon) <= EPSILON
 
     /** Formats as degrees, minutes and/or seconds with compass directions: `51.4779° N, 000.0015° W`. */
+    @JvmOverloads
     public fun format(
         format: DmsFormat = DmsFormat.DEGREES,
         decimals: Int = format.defaultDecimals,
@@ -71,6 +76,7 @@ public class LatLon(lat: Double, lon: Double) {
         Dms.formatLongitude(lon, format, decimals, separator)
 
     /** Formats as signed decimal degrees: `51.4779,-0.0015`. */
+    @JvmOverloads
     public fun formatNumeric(decimals: Int = 4): String = "${lat.toFixed(decimals)},${lon.toFixed(decimals)}"
 
     /** Returns this point as a GeoJSON geometry. */
@@ -90,9 +96,11 @@ public class LatLon(lat: Double, lon: Double) {
          *
          * @throws IllegalArgumentException if [text] cannot be understood.
          */
+        @JvmStatic
         public fun parse(text: String): LatLon = parsing("point", text) { parseOrNull(text) }
 
         /** As [parse], but returns null if [text] cannot be understood. */
+        @JvmStatic
         public fun parseOrNull(text: String): LatLon? {
             val parts = text.split(',')
             return if (parts.size == 2) parseOrNull(parts[0], parts[1]) else null
@@ -103,9 +111,11 @@ public class LatLon(lat: Double, lon: Double) {
          *
          * @throws IllegalArgumentException if either cannot be understood.
          */
+        @JvmStatic
         public fun parse(lat: String, lon: String): LatLon = parsing("point", "$lat, $lon") { parseOrNull(lat, lon) }
 
         /** As [parse], but returns null if [lat] or [lon] cannot be understood. */
+        @JvmStatic
         public fun parseOrNull(lat: String, lon: String): LatLon? {
             return LatLon(Dms.parseOrNull(lat) ?: return null, Dms.parseOrNull(lon) ?: return null)
         }

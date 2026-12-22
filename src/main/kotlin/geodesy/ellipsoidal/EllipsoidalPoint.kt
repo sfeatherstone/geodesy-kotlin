@@ -50,6 +50,7 @@ public sealed interface EllipsoidalPoint {
 internal data class Geodetic(val lat: Double, val lon: Double, val height: Double)
 
 /** Geocentric (ECEF) coordinates in metres. */
+@JvmSynthetic
 internal fun EllipsoidalPoint.toGeocentric(): Vector3d {
     // x = (ν+h)⋅cosφ⋅cosλ, y = (ν+h)⋅cosφ⋅sinλ, z = (ν⋅(1-e²)+h)⋅sinφ
     // where ν = a/√(1−e²⋅sinφ⋅sinφ), e² = (a²-b²)/a² or (better conditioned) 2⋅f-f²
@@ -70,6 +71,7 @@ internal fun EllipsoidalPoint.toGeocentric(): Vector3d {
  * Uses Bowring’s (1985) formulation for μm precision in concise form; ‘The accuracy of geodetic
  * latitude and height equations’, B R Bowring, Survey Review vol 28, 218, Oct 1985.
  */
+@JvmSynthetic
 internal fun Vector3d.toGeodetic(ellipsoid: Ellipsoid): Geodetic {
     val (a, b) = ellipsoid.a to ellipsoid.b
     val e2 = ellipsoid.eSq // 1st eccentricity squared ≡ (a²−b²)/a²

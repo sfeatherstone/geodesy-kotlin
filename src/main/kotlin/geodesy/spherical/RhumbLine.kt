@@ -2,7 +2,8 @@
  * Rhumb line (loxodromic) calculations on a spherical earth: paths of constant bearing, which are
  * straight lines on a Mercator projection. See www.edwilliams.org/avform.htm#Rhumb.
  */
-@file:JvmName("RhumbLine")
+@file:JvmName("Spherical")
+@file:JvmMultifileClass
 
 package geodesy.spherical
 
@@ -22,6 +23,7 @@ import kotlin.math.sqrt
 import kotlin.math.tan
 
 /** Distance from this point to [point] along a rhumb line, in the units of [radius]. */
+@JvmOverloads
 public fun LatLon.rhumbDistanceTo(point: LatLon, radius: Double = EARTH_RADIUS_METRES): Double {
     requireFinite(radius, "radius")
     val φ1 = lat.toRadians()
@@ -45,6 +47,7 @@ public fun LatLon.rhumbBearingTo(point: LatLon): Double? {
 }
 
 /** The point reached by travelling [distance] (in the units of [radius]) from this point on a constant [bearing]. */
+@JvmOverloads
 public fun LatLon.rhumbDestinationPoint(
     distance: Double,
     bearing: Double,

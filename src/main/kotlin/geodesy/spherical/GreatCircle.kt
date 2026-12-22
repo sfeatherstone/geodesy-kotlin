@@ -4,7 +4,8 @@
  * Greek letters are used for angles in radians (φ latitude, λ longitude, θ bearing, δ angular
  * distance), to distinguish them from angles in degrees. ‘Bearing’ is always clockwise from north.
  */
-@file:JvmName("GreatCircle")
+@file:JvmName("Spherical")
+@file:JvmMultifileClass
 
 package geodesy.spherical
 
@@ -28,6 +29,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /** Distance along the surface from this point to [point], in the units of [radius]; uses the haversine formula. */
+@JvmOverloads
 public fun LatLon.distanceTo(point: LatLon, radius: Double = EARTH_RADIUS_METRES): Double {
     requireFinite(radius, "radius")
     return radius * angularDistanceTo(point)
@@ -114,6 +116,7 @@ public fun LatLon.intermediatePointTo(point: LatLon, fraction: Double): LatLon {
 }
 
 /** The point reached by travelling [distance] (in the units of [radius]) from this point on an initial [bearing]. */
+@JvmOverloads
 public fun LatLon.destinationPoint(
     distance: Double,
     bearing: Double,
@@ -186,6 +189,7 @@ public fun intersection(path1: GreatCirclePath, path2: GreatCirclePath): LatLon?
  * Distance from this point to the great circle defined by [path], in the units of [radius]: negative
  * if to the left of the path, positive if to the right.
  */
+@JvmOverloads
 public fun LatLon.crossTrackDistanceTo(path: GreatCirclePath, radius: Double = EARTH_RADIUS_METRES): Double {
     requireFinite(radius, "radius")
     return angularCrossTrackDistanceTo(path) * radius
@@ -205,6 +209,7 @@ private fun LatLon.angularCrossTrackDistanceTo(path: GreatCirclePath): Double {
  * That is, if a perpendicular is drawn from this point to the path, the distance from the start of
  * the path to where the perpendicular crosses it.
  */
+@JvmOverloads
 public fun LatLon.alongTrackDistanceTo(path: GreatCirclePath, radius: Double = EARTH_RADIUS_METRES): Double {
     requireFinite(radius, "radius")
     val θ13 = path.start.initialBearingTo(this)?.toRadians() ?: return 0.0 // this point is the start of the path

@@ -1,4 +1,5 @@
-@file:JvmName("Area")
+@file:JvmName("Spherical")
+@file:JvmMultifileClass
 
 package geodesy.spherical
 
@@ -19,6 +20,7 @@ import kotlin.math.tan
  * Known limitation: the result is wrong if an edge passes exactly over a pole, such as from (85°, 90°)
  * to (85°, -90°).
  */
+@JvmOverloads
 public fun areaOf(polygon: List<LatLon>, radius: Double = EARTH_RADIUS_METRES): Double {
     requireFinite(radius, "radius")
     require(polygon.isNotEmpty()) { "polygon has no vertices" }

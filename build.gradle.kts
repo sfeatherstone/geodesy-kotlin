@@ -38,7 +38,7 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
-    inputs.file("README.md") // its examples are tested
+    inputs.files("README.md", "README-java.md") // their examples are tested
 }
 
 // ---- comparison data: results recorded from the original JavaScript library

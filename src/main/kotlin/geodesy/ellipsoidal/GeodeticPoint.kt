@@ -1,3 +1,6 @@
+@file:JvmName("Ellipsoidal")
+@file:JvmMultifileClass
+
 package geodesy.ellipsoidal
 
 import geodesy.Dms
@@ -28,7 +31,7 @@ import kotlin.math.abs
  * @param height Height above the ellipsoid in metres.
  * @param datum Datum that the point is defined in.
  */
-public class GeodeticPoint(
+public class GeodeticPoint @JvmOverloads constructor(
     lat: Double,
     lon: Double,
     override val height: Double = 0.0,
@@ -55,6 +58,7 @@ public class GeodeticPoint(
     public operator fun component4(): Datum = datum
 
     /** Returns a copy with some values replaced. Changing the datum does not convert it: see [toDatum]. */
+    @JvmOverloads
     public fun copy(
         lat: Double = this.lat,
         lon: Double = this.lon,
@@ -79,6 +83,7 @@ public class GeodeticPoint(
      * Whether [other] has the same datum, the same latitude and longitude to within [toleranceDegrees],
      * and the same height to within [toleranceMetres].
      */
+    @JvmOverloads
     public fun isCloseTo(
         other: GeodeticPoint,
         toleranceDegrees: Double = 1e-9,
@@ -103,10 +108,14 @@ public class GeodeticPoint(
          *
          * @throws IllegalArgumentException if [text] cannot be understood.
          */
+        @JvmStatic
+        @JvmOverloads
         public fun parse(text: String, height: Double = 0.0, datum: Datum = Datum.WGS84): GeodeticPoint =
             parsing("point", text) { parseOrNull(text, height, datum) }
 
         /** As [parse], but returns null if [text] cannot be understood. */
+        @JvmStatic
+        @JvmOverloads
         public fun parseOrNull(text: String, height: Double = 0.0, datum: Datum = Datum.WGS84): GeodeticPoint? =
             LatLon.parseOrNull(text)?.toGeodeticPoint(height, datum)
 
@@ -115,6 +124,8 @@ public class GeodeticPoint(
          *
          * @throws IllegalArgumentException if either cannot be understood.
          */
+        @JvmStatic
+        @JvmOverloads
         public fun parse(
             lat: String,
             lon: String,
@@ -125,6 +136,7 @@ public class GeodeticPoint(
 }
 
 /** This latitude and longitude as a point on an ellipsoidal earth. */
+@JvmOverloads
 public fun LatLon.toGeodeticPoint(height: Double = 0.0, datum: Datum = Datum.WGS84): GeodeticPoint =
     GeodeticPoint(lat, lon, height, datum)
 
@@ -136,7 +148,7 @@ public fun LatLon.toGeodeticPoint(height: Double = 0.0, datum: Datum = Datum.WGS
  * @param z Metres from the centre of the earth towards 90°N.
  * @param datum Datum that the point is defined in.
  */
-public data class Cartesian(
+public data class Cartesian @JvmOverloads constructor(
     val x: Double,
     val y: Double,
     val z: Double,
@@ -166,6 +178,7 @@ public data class Cartesian(
     }
 
     /** Formats as `[3194419,3194419,4487348]`. */
+    @JvmOverloads
     public fun format(decimals: Int = 0): String =
         "[${x.toFixed(decimals)},${y.toFixed(decimals)},${z.toFixed(decimals)}]"
 

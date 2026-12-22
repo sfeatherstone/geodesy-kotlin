@@ -54,9 +54,11 @@ public object Dms {
      *
      * @throws IllegalArgumentException if [text] cannot be understood.
      */
+    @JvmStatic
     public fun parse(text: String): Double = parsing("degrees", text) { parseOrNull(text) }
 
     /** As [parse], but returns null if [text] cannot be understood. */
+    @JvmStatic
     public fun parseOrNull(text: String): Double? {
         val trimmed = text.trim()
         trimmed.toDecimalOrNull()?.let { return it }
@@ -76,6 +78,8 @@ public object Dms {
      *
      * The sign is dropped; see [formatLatitude] and [formatLongitude] for a compass direction instead.
      */
+    @JvmStatic
+    @JvmOverloads
     public fun format(
         degrees: Double,
         format: DmsFormat = DmsFormat.DEGREES,
@@ -111,6 +115,8 @@ public object Dms {
     }
 
     /** Formats a latitude, normalised to ±90°, with two-digit degrees and suffixed N or S. */
+    @JvmStatic
+    @JvmOverloads
     public fun formatLatitude(
         degrees: Double,
         format: DmsFormat = DmsFormat.DEGREES,
@@ -122,6 +128,8 @@ public object Dms {
     }
 
     /** Formats a longitude, normalised to ±180°, with three-digit degrees and suffixed E or W. */
+    @JvmStatic
+    @JvmOverloads
     public fun formatLongitude(
         degrees: Double,
         format: DmsFormat = DmsFormat.DEGREES,
@@ -133,6 +141,8 @@ public object Dms {
     }
 
     /** Formats a bearing, normalised to 0°..360°. */
+    @JvmStatic
+    @JvmOverloads
     public fun formatBearing(
         degrees: Double,
         format: DmsFormat = DmsFormat.DEGREES,
@@ -147,12 +157,16 @@ public object Dms {
      * Converts decimal separators from [locale]'s to dots, so that the result can be parsed: with a
      * German locale `51°28′40,12″N` gives `51°28′40.12″N`. Grouping separators become commas.
      */
+    @JvmStatic
+    @JvmOverloads
     public fun fromLocale(text: String, locale: Locale = Locale.getDefault()): String {
         val symbols = DecimalFormatSymbols.getInstance(locale)
         return swapSeparators(text, symbols.groupingSeparator to ',', symbols.decimalSeparator to '.')
     }
 
     /** Converts decimal dots, and any grouping commas, to the separators used by [locale]. */
+    @JvmStatic
+    @JvmOverloads
     public fun toLocale(text: String, locale: Locale = Locale.getDefault()): String {
         val symbols = DecimalFormatSymbols.getInstance(locale)
         return swapSeparators(text, ',' to symbols.groupingSeparator, '.' to symbols.decimalSeparator)
@@ -172,6 +186,8 @@ public object Dms {
     private fun Char?.isDigit() = this != null && this in '0'..'9'
 
     /** Returns the compass point nearest to [bearing]: 24° gives NNE, or NE, or N, depending on [precision]. */
+    @JvmStatic
+    @JvmOverloads
     public fun compassPoint(
         bearing: Double,
         precision: CompassPrecision = CompassPrecision.SECONDARY_INTERCARDINAL,
@@ -186,6 +202,7 @@ public object Dms {
     // operator, not a modulo operator: for modulo, x % n becomes ((x % n) + n) % n.
 
     /** Constrains [degrees] to the range -90°..+90°, as for latitude: 91° becomes 89°. */
+    @JvmStatic
     public fun wrap90(degrees: Double): Double {
         if (degrees in -90.0..90.0) return degrees
         // triangle wave: f(x) = 4a/p ⋅ | (x-p/4)%p - p/2 | - a, where a = amplitude, p = period
@@ -193,6 +210,7 @@ public object Dms {
     }
 
     /** Constrains [degrees] to the range -180°..+180°, as for longitude: 181° becomes -179°. */
+    @JvmStatic
     public fun wrap180(degrees: Double): Double {
         if (degrees in -180.0..180.0) return degrees
         // sawtooth wave: f(x) = (2ax/p - p/2) % p - a, where a = amplitude, p = period
@@ -200,6 +218,7 @@ public object Dms {
     }
 
     /** Constrains [degrees] to the range 0°..360°, as for bearings: -1° becomes 359°. */
+    @JvmStatic
     public fun wrap360(degrees: Double): Double {
         if (degrees >= 0 && degrees < 360) return degrees
         // sawtooth wave: f(x) = (2ax/p) % p, where a = amplitude, p = period

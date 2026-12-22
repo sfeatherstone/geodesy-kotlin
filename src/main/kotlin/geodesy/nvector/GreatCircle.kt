@@ -1,5 +1,6 @@
 /* Great circle calculations on a spherical earth, using n-vectors. */
-@file:JvmName("NvectorGreatCircle")
+@file:JvmName("NvectorSpherical")
+@file:JvmMultifileClass
 
 package geodesy.nvector
 
@@ -18,6 +19,7 @@ import kotlin.math.sign
 import kotlin.math.sin
 
 /** Distance along the surface from this point to [point], in the units of [radius]. */
+@JvmOverloads
 public fun LatLon.distanceTo(point: LatLon, radius: Double = EARTH_RADIUS_METRES): Double {
     requireFinite(radius, "radius")
     return toNvector().angleTo(point.toNvector()) * radius // tanδ = |n₁×n₂| / n₁⋅n₂
@@ -67,6 +69,7 @@ public fun LatLon.intermediatePointOnChordTo(point: LatLon, fraction: Double): L
 }
 
 /** The point reached by travelling [distance] (in the units of [radius]) from this point on an initial [bearing]. */
+@JvmOverloads
 public fun LatLon.destinationPoint(
     distance: Double,
     bearing: Double,
@@ -81,6 +84,7 @@ public fun LatLon.destinationPoint(
 }
 
 /** Unit vector tangential to the surface at this n-vector, in the direction of [bearing]. */
+@JvmSynthetic
 internal fun Vector3d.direction(bearing: Double): Vector3d {
     val θ = bearing.toRadians()
     val east = (NORTH_POLE cross this).unit() // Gade's k_e_E
@@ -178,6 +182,7 @@ private fun intersectionByEndpoints(
  * Distance from this point to the great circle defined by [path], in the units of [radius]: negative
  * if to the left of the path, positive if to the right.
  */
+@JvmOverloads
 public fun LatLon.crossTrackDistanceTo(path: GreatCirclePath, radius: Double = EARTH_RADIUS_METRES): Double {
     requireFinite(radius, "radius")
     if (coincidesWith(path.start)) return 0.0
@@ -191,6 +196,7 @@ public fun LatLon.crossTrackDistanceTo(path: GreatCirclePath, radius: Double = E
  * That is, if a perpendicular is drawn from this point to the path, the distance from the start of
  * the path to where the perpendicular crosses it.
  */
+@JvmOverloads
 public fun LatLon.alongTrackDistanceTo(path: GreatCirclePath, radius: Double = EARTH_RADIUS_METRES): Double {
     requireFinite(radius, "radius")
     val c = path.greatCircle()

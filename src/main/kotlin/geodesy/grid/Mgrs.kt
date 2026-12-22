@@ -40,7 +40,7 @@ private const val ROWS_REPEAT = 2_000_000
  * @param northing Metres within the 100 km square, 0..99999.
  * @param datum Datum that the grid reference is based on.
  */
-public data class Mgrs(
+public data class Mgrs @JvmOverloads constructor(
     val zone: Int,
     val band: Char,
     val column: Char,
@@ -103,6 +103,7 @@ public data class Mgrs(
      * @param digits Number of digits for easting and northing together: 2, 4, 6, 8 or 10, for a square of 10 km down
      *   to 1 m. Coordinates are truncated, not rounded, to give the square that contains the position.
      */
+    @JvmOverloads
     public fun format(digits: Int = 10): String {
         require(digits in 2..10 && digits % 2 == 0) { "invalid number of digits ‘$digits’" }
         val square = 10.0.pow(5 - digits / 2).toInt()
@@ -124,10 +125,14 @@ public data class Mgrs(
          *
          * @throws IllegalArgumentException if [text] is not a valid grid reference.
          */
+        @JvmStatic
+        @JvmOverloads
         public fun parse(text: String, datum: Datum = Datum.WGS84): Mgrs =
             parsing("MGRS grid reference", text) { parseOrNull(text, datum) }
 
         /** As [parse], but returns null if [text] is not a valid grid reference. */
+        @JvmStatic
+        @JvmOverloads
         public fun parseOrNull(text: String, datum: Datum = Datum.WGS84): Mgrs? {
             val reference = text.trim().uppercase()
             val parts = separated.matchEntire(reference)?.destructured?.toList()

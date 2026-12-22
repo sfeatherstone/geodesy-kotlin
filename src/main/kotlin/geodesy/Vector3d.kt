@@ -48,6 +48,7 @@ public data class Vector3d(val x: Double, val y: Double, val z: Double) {
      * Angle between this vector and [other], in radians: 0..π, or if [planeNormal] is given -π..+π,
      * being positive if this → other is clockwise looking along the normal.
      */
+    @JvmOverloads
     public fun angleTo(other: Vector3d, planeNormal: Vector3d? = null): Double {
         // q.v. stackoverflow.com/questions/14066933#answer-16544330, but n·p₁×p₂ is numerically
         // ill-conditioned, so just calculate sign to apply to |p₁×p₂|
@@ -79,9 +80,11 @@ public data class Vector3d(val x: Double, val y: Double, val z: Double) {
     }
 
     /** Formats as `[x,y,z]` with the given number of decimals. */
+    @JvmOverloads
     public fun format(decimals: Int = 3): String =
         "[${x.toFixed(decimals)},${y.toFixed(decimals)},${z.toFixed(decimals)}]"
 }
 
 /** Scales [vector] by this. */
+@JvmSynthetic // Java has Vector3d.times
 public operator fun Double.times(vector: Vector3d): Vector3d = vector * this

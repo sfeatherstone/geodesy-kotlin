@@ -1,3 +1,6 @@
+@file:JvmName("Grid")
+@file:JvmMultifileClass
+
 package geodesy.grid
 
 import geodesy.ellipsoidal.Datum
@@ -77,6 +80,7 @@ public class Utm private constructor(
      * @param datum Datum that the coordinates are based on.
      * @throws IllegalArgumentException if any value is outside the range used by UTM.
      */
+    @JvmOverloads
     public constructor(
         zone: Int,
         hemisphere: Hemisphere,
@@ -112,6 +116,7 @@ public class Utm private constructor(
     public fun toMgrs(): Mgrs = Mgrs.of(this)
 
     /** Formats as zone, hemisphere, easting and northing: `31 N 448251 5411932`. */
+    @JvmOverloads
     public fun format(decimals: Int = 0): String {
         val zone = zone.toString().padStart(2, '0')
         return "$zone ${hemisphere.letter} ${easting.toFixed(decimals)} ${northing.toFixed(decimals)}"
@@ -189,10 +194,14 @@ public class Utm private constructor(
          *
          * @throws IllegalArgumentException if [text] cannot be understood, or a value is outside the range used by UTM.
          */
+        @JvmStatic
+        @JvmOverloads
         public fun parse(text: String, datum: Datum = Datum.WGS84): Utm =
             parsing("UTM coordinate", text) { parseOrNull(text, datum) }
 
         /** As [parse], but returns null if [text] is not valid. */
+        @JvmStatic
+        @JvmOverloads
         public fun parseOrNull(text: String, datum: Datum = Datum.WGS84): Utm? {
             val parts = text.trim().split(whitespace)
             if (parts.size != 4) return null
@@ -280,6 +289,7 @@ public class Utm private constructor(
  *   between zones: coordinates become less meaningful with distance from the zone.
  * @throws IllegalArgumentException if latitude is outside the UTM limits of 80°S to 84°N.
  */
+@JvmOverloads
 public fun GeodeticPoint.toUtm(zone: Int? = null): Utm = Utm.of(this, zone)
 
 /** Values for the 6th order Krüger expressions, for a given ellipsoid. */

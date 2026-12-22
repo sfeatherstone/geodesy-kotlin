@@ -1,5 +1,6 @@
 /* Spherical polygons, whose sides are great circle arcs. */
-@file:JvmName("Polygons")
+@file:JvmName("NvectorSpherical")
+@file:JvmMultifileClass
 
 package geodesy.nvector
 
@@ -33,6 +34,7 @@ public fun LatLon.isEnclosedBy(polygon: List<LatLon>): Boolean {
  * Uses Girard’s theorem: A = [Σθᵢ − (n−2)·π]·R². Vertices may be in either direction, and the first may or
  * may not be repeated at the end.
  */
+@JvmOverloads
 public fun areaOf(polygon: List<LatLon>, radius: Double = EARTH_RADIUS_METRES): Double {
     requireFinite(radius, "radius")
     require(polygon.isNotEmpty()) { "polygon has no vertices" }

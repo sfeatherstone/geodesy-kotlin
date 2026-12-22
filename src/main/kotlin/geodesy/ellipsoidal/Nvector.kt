@@ -1,3 +1,6 @@
+@file:JvmName("Ellipsoidal")
+@file:JvmMultifileClass
+
 package geodesy.ellipsoidal
 
 import geodesy.Dms
@@ -27,7 +30,11 @@ import kotlin.math.sqrt
  * @param height Height above the ellipsoid in metres.
  * @param datum Datum that the point is defined in.
  */
-public class Nvector(vector: Vector3d, public val height: Double = 0.0, public val datum: Datum = Datum.WGS84) {
+public class Nvector @JvmOverloads constructor(
+    vector: Vector3d,
+    public val height: Double = 0.0,
+    public val datum: Datum = Datum.WGS84,
+) {
     /** Unit vector normal to the ellipsoid. */
     public val vector: Vector3d = vector.unit()
 
@@ -36,6 +43,7 @@ public class Nvector(vector: Vector3d, public val height: Double = 0.0, public v
         requireFinite(height, "height")
     }
 
+    @JvmOverloads
     public constructor(x: Double, y: Double, z: Double, height: Double = 0.0, datum: Datum = Datum.WGS84) :
         this(Vector3d(x, y, z), height, datum)
 
@@ -58,6 +66,7 @@ public class Nvector(vector: Vector3d, public val height: Double = 0.0, public v
     }
 
     /** Formats as `[0.5000,0.5000,0.7071]`, followed by the height if [heightDecimals] is given: `[0.5000,0.5000,0.7071+1m]`. */
+    @JvmOverloads
     public fun format(decimals: Int = 3, heightDecimals: Int? = null): String {
         val (x, y, z) = vector
         val h = if (heightDecimals ==
@@ -103,6 +112,7 @@ public data class Ned(val north: Double, val east: Double, val down: Double) {
     val elevation: Double get() = if (length == 0.0) 0.0 else -asin(down / length).toDegrees()
 
     /** Formats as `[N:-86127,E:-78901,D:1104]`. */
+    @JvmOverloads
     public fun format(decimals: Int = 0): String =
         "[N:${north.toFixed(decimals)},E:${east.toFixed(decimals)},D:${down.toFixed(decimals)}]"
 
@@ -113,6 +123,7 @@ public data class Ned(val north: Double, val east: Double, val down: Double) {
          * Creates a difference from a straight-line [distance] in metres, a [bearing] in degrees clockwise from
          * north, and an [elevation] in degrees above the tangential plane.
          */
+        @JvmStatic
         public fun fromDistanceBearingElevation(distance: Double, bearing: Double, elevation: Double): Ned {
             val θ = bearing.toRadians()
             val α = elevation.toRadians()

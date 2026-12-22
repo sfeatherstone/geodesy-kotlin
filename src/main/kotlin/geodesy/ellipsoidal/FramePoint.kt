@@ -28,7 +28,7 @@ import geodesy.internal.toTrimmed
  * @param epoch Date of observation, as a decimal year. This defaults to the frame’s reference epoch, but the
  *   accuracy of ITRF realisations is meaningless without knowing the observation epoch.
  */
-public class FramePoint(
+public class FramePoint @JvmOverloads constructor(
     lat: Double,
     lon: Double,
     override val height: Double = 0.0,
@@ -61,6 +61,7 @@ public class FramePoint(
      * As [format], followed by the reference frame, and the epoch if this is other than the frame’s:
      * `51.4779° N, 000.0015° W (ITRF2000@2012.0)`.
      */
+    @JvmOverloads
     public fun formatWithFrame(
         format: DmsFormat = DmsFormat.DEGREES,
         decimals: Int = format.defaultDecimals,
@@ -82,6 +83,8 @@ public class FramePoint(
          *
          * @throws IllegalArgumentException if [text] cannot be understood.
          */
+        @JvmStatic
+        @JvmOverloads
         public fun parse(
             text: String,
             height: Double = 0.0,
@@ -90,6 +93,8 @@ public class FramePoint(
         ): FramePoint = parsing("point", text) { parseOrNull(text, height, frame, epoch) }
 
         /** As [parse], but returns null if [text] cannot be understood. */
+        @JvmStatic
+        @JvmOverloads
         public fun parseOrNull(
             text: String,
             height: Double = 0.0,
@@ -108,7 +113,7 @@ public class FramePoint(
  * @param frame Reference frame that the point is defined in.
  * @param epoch Date of observation, as a decimal year.
  */
-public data class FrameCartesian(
+public data class FrameCartesian @JvmOverloads constructor(
     val x: Double,
     val y: Double,
     val z: Double,
@@ -145,6 +150,7 @@ public data class FrameCartesian(
      * Formats as `[4027894,307046,4919475](ITRF2000@2012.0)`; the epoch is only shown if it is other than
      * the frame’s.
      */
+    @JvmOverloads
     public fun format(decimals: Int = 0): String =
         "[${x.toFixed(decimals)},${y.toFixed(decimals)},${z.toFixed(decimals)}](${frameLabel(frame, epoch)})"
 

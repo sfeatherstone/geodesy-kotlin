@@ -124,6 +124,11 @@ Dms.format(51.47788, DmsFormat.DEGREES_MINUTES_SECONDS)            // 051Â° 28â€
 Dms.compassPoint(24.0)                                             // NNE
 ```
 
+## From Java
+
+The library works from Java too, without the Kotlin compiler. See [README-java.md](README-java.md) for the class names and
+examples.
+
 ## Conventions
 
 - Everything is immutable. Points have `copy` where that is useful.

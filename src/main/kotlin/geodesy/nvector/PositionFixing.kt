@@ -1,5 +1,6 @@
 /* Locating points from known reference points. */
-@file:JvmName("PositionFixing")
+@file:JvmName("NvectorSpherical")
+@file:JvmMultifileClass
 
 package geodesy.nvector
 
@@ -31,6 +32,7 @@ public data class Range(val point: LatLon, val distance: Double) {
  * The known points are assumed to be at the same height, and if the distances are not quite consistent,
  * the result is a best fit.
  */
+@JvmOverloads
 public fun trilaterate(
     range1: Range,
     range2: Range,
