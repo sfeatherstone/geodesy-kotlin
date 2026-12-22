@@ -65,10 +65,12 @@ private object NationalGrid {
  * ```
  *
  * Formulation implemented here due to Thomas, Redfearn, etc is as published by OS, but is inferior to Krüger as used
- * by e.g. Karney 2011: www.ordnancesurvey.co.uk/documents/resources/guide-coordinate-systems-great-britain.pdf.
+ * by e.g. Karney 2011. See ‘A Guide to Coordinate Systems in Great Britain’,
+ * docs.os.uk/more-than-maps/a-guide-to-coordinate-systems-in-great-britain.
  *
- * Conversions between WGS84 and OSGB36 use a Helmert transformation, which is accurate to about 5 metres. This
- * reflects distortions in the original OSGB36 survey; for greater accuracy, OSTN15 is needed.
+ * Conversions between WGS84 and OSGB36 use a Helmert transformation. The guide gives its error as up to 3.5 metres (95%)
+ * within Great Britain, and advises against using it elsewhere. For greater accuracy the OSTN15 transformation is needed,
+ * which is not included here.
  *
  * @param easting Metres east of the false origin, 0..700000.
  * @param northing Metres north of the false origin, 0..1300000.
@@ -120,8 +122,7 @@ public data class OsGridRef(val easting: Double, val northing: Double) {
         φ = φ - VII * dE2 + VIII * dE4 - IX * dE6
         val λ = λ0 + X * dE - XI * dE2 * dE + XII * dE4 * dE - XIIA * dE6 * dE
 
-        val point = GeodeticPoint(φ.toDegrees(), λ.toDegrees(), 0.0, Datum.OSGB36)
-        if (datum == Datum.OSGB36) point else point.toDatum(datum)
+        GeodeticPoint(φ.toDegrees(), λ.toDegrees(), 0.0, Datum.OSGB36).toDatum(datum)
     }
 
     /**
@@ -202,7 +203,7 @@ public data class OsGridRef(val easting: Double, val northing: Double) {
         }
 
         internal fun of(point: GeodeticPoint): OsGridRef = with(NationalGrid) {
-            val osgb = if (point.datum == Datum.OSGB36) point else point.toDatum(Datum.OSGB36)
+            val osgb = point.toDatum(Datum.OSGB36)
             val φ = osgb.lat.toRadians()
             val λ = osgb.lon.toRadians()
 

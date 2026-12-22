@@ -181,7 +181,9 @@ record('spherical', 'parse', pointText, s => parsed(() => LatLonS.parse(s)));
 const toStringInputs = points.slice(0, 150).flatMap(p => [ [ 'd', null ], [ 'dm', null ], [ 'dms', null ], [ 'n', null ], [ 'dms', 2 ], [ 'n', 0 ] ].map(f => [ p, ...f ]));
 record('spherical', 'toString', toStringInputs, (p, format, dp) => S(p).toString(format, dp ?? undefined));
 record('spherical', 'constructor', times(200, () => [ [ between(-400, 400), between(-800, 800) ] ]), p => ll(S(p)));
-record('spherical', 'equals', edgePairs, (p, q) => S(p).equals(S(q)));
+const sameAcrossAntimeridian = ([ p, q ]) => p[0] == q[0] && Math.abs(p[1] - q[1]) == 360;
+record('spherical', 'equals', edgePairs.filter(s => !sameAcrossAntimeridian(s)), (p, q) => S(p).equals(S(q)));
+diverge('22-equals-across-antimeridian', edgePairs.filter(sameAcrossAntimeridian), (p, q) => S(p).equals(S(q)));
 
 const haversineNaN = ([ p, q ]) => Number.isNaN(S(p).distanceTo(S(q)));
 // haversines lose precision approaching antipodal points, so these are recorded separately
@@ -310,11 +312,13 @@ record('ellipsoidal', 'toString', points3d.slice(0, 120).flatMap(p => [ [ 'd', n
 record('datum', 'ellipsoids', Object.keys(LatLonD.ellipsoids).map(n => [ n ]), n => { const { a, b, f } = LatLonD.ellipsoids[n]; return [ a, b, f ]; });
 record('datum', 'datums', Object.keys(datums).map(n => [ n ]), n => [ Object.keys(LatLonD.ellipsoids).find(e => LatLonD.ellipsoids[e] === datums[n].ellipsoid), ...datums[n].transform ]);
 const datumNames = Object.keys(datums);
-const datumPairs = datumNames.flatMap(a => datumNames.map(b => [ a, b ]));
+const datumPairs = datumNames.flatMap(a => datumNames.filter(b => b != a).map(b => [ a, b ]));
 record('datum', 'toCartesian', datumNames.flatMap(d => times(20, () => [ [ ...randomPoint(), height() ], d ])), (p, d) => xyz(new LatLonD(...p, datums[d]).toCartesian()));
 record('datum', 'cartesianToLatLon', datumNames.flatMap(d => times(20, () => [ pick(cartesians.slice(20, 400)), d ])), (c, d) => llh(new CartesianD(...c, datums[d]).toLatLon()));
 record('datum', 'convertDatum', datumPairs.flatMap(([ a, b ]) => times(6, () => [ [ ...randomPoint(), height() ], a, b ])), (p, a, b) => llh(new LatLonD(...p, datums[a]).convertDatum(datums[b])));
 record('datum', 'cartesianConvertDatum', datumPairs.flatMap(([ a, b ]) => times(3, () => [ pick(cartesians), a, b ])), (c, a, b) => xyz(new CartesianD(...c, datums[a]).convertDatum(datums[b])));
+/** Those with rotation or scale; for others the error is too small to matter. */
+diverge('23-conversion-to-the-same-datum-moves-point', [ 'Irl1975', 'OSGB36', 'Potsdam' ].map(d => [ [ 3909833, -147097, 5020322 ], d ]), (c, d) => xyz(new CartesianD(...c, datums[d]).convertDatum(datums[d])));
 
 // ================================================================ reference frames
 

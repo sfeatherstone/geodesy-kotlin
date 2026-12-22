@@ -24,7 +24,8 @@ public data class Datum(val name: String, val ellipsoid: Ellipsoid, val fromWgs8
      * - NAD83:      www.uvm.edu/giv/resources/WGS84_NAD83.pdf
      *               [strictly, WGS84(G1150) -> NAD83(CORS96) @ epoch 1997.0]
      * - NTF:        geodesie.ign.fr/contenu/fichiers/Changement_systeme_geodesique.pdf
-     * - OSGB36:     www.ordnancesurvey.co.uk/docs/support/guide-coordinate-systems-great-britain.pdf; epsg.io/1314
+     * - OSGB36:     docs.os.uk/more-than-maps/a-guide-to-coordinate-systems-in-great-britain;
+     *               epsg.io/1314
      * - Potsdam:    kartoweb.itc.nl/geometrics/Coordinate%20transformations/coordtrans.html
      * - TokyoJapan: www.geocachingtoolbox.com?page=datumEllipsoidDetails
      * - WGS72:      www.icao.int/safety/pbn/documentation/eurocontrol/eurocontrol wgs 84 implementation manual.pdf

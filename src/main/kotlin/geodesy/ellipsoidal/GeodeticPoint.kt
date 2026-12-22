@@ -63,7 +63,8 @@ public class GeodeticPoint(
     ): GeodeticPoint = GeodeticPoint(lat, lon, height, datum)
 
     /** Converts this point to another [datum]. */
-    public fun toDatum(datum: Datum): GeodeticPoint = toCartesian().toDatum(datum).toGeodeticPoint()
+    public fun toDatum(datum: Datum): GeodeticPoint =
+        if (datum == this.datum) this else toCartesian().toDatum(datum).toGeodeticPoint()
 
     /** Converts to geocentric (ECEF) cartesian coordinates, in the same datum. */
     public fun toCartesian(): Cartesian {
@@ -156,6 +157,7 @@ public data class Cartesian(
      */
     public fun toDatum(datum: Datum): Cartesian {
         val transformed = when {
+            datum == this.datum -> return this
             this.datum == Datum.WGS84 -> datum.fromWgs84.apply(toVector())
             datum == Datum.WGS84 -> (-this.datum.fromWgs84).apply(toVector())
             else -> datum.fromWgs84.apply(toDatum(Datum.WGS84).toVector())

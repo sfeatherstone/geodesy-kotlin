@@ -2,6 +2,7 @@ package geodesy.grid
 
 import geodesy.DMS
 import geodesy.cases
+import geodesy.ellipsoidal.Cartesian
 import geodesy.ellipsoidal.Datum
 import geodesy.ellipsoidal.GeodeticPoint
 import geodesy.internal.toFixed
@@ -124,6 +125,30 @@ class OsGridRefTest {
             "$digits digits" { assertFailsWith<IllegalArgumentException> { OsGridRef(0.0, 0.0).format(digits) } }
         }
         "not a number" { assertFailsWith<IllegalArgumentException> { OsGridRef(Double.NaN, 0.0) } }
+    }
+
+    // docs.os.uk/more-than-maps/a-guide-to-coordinate-systems-in-great-britain: ‘Converting between 3D Cartesian and
+    // ellipsoidal …’ and ‘Helmert transformation worked example’ (Caister water tower, above, is in ‘Converting between grid …’)
+    @TestFactory
+    fun `OS guide worked examples`() = cases {
+        val etrs89 = GeodeticPoint.parse("53°36′43.1653″N, 001°39′51.9920″W", 299.8, Datum.ETRS89)
+        val cartesian = Cartesian(3790644.900, -110149.210, 5111482.970, Datum.ETRS89)
+        "geodetic to cartesian" { assertEquals("[3790644.900,-110149.210,5111482.970]", etrs89.toCartesian().format(3)) }
+        "cartesian to geodetic" {
+            assertEquals("53°36′43.1653″N, 001°39′51.9920″W +299.800m", cartesian.toGeodeticPoint().toText(DMS, 4, 3))
+        }
+        val osgb36 = cartesian.toDatum(Datum.OSGB36)
+        "Helmert transformation" { assertEquals("[3790269.549,-110038.064,5111050.261]", osgb36.format(3)) }
+        "transformed to geodetic" {
+            assertEquals("53°36′42.2972″N, 001°39′46.5416″W +249.950m", osgb36.toGeodeticPoint().toText(DMS, 4, 3))
+        }
+        "transformed to grid" { assertEquals("422297.792,412878.741", osgb36.toGeodeticPoint().toOsGridRef().formatNumeric()) }
+        "geodetic to grid" {
+            // latitude and longitude are given to 0.0001″, which is 3 mm
+            val gridRef = etrs89.toOsGridRef()
+            assertEquals(422297.792, gridRef.easting, 0.003)
+            assertEquals(412878.741, gridRef.northing, 0.003)
+        }
     }
 
     @TestFactory

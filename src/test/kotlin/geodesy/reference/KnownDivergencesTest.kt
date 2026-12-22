@@ -168,6 +168,17 @@ class KnownDivergencesTest {
             assertEquals(31, Values(output.jsonArray).int(0))
             assertNull(Mgrs.parseOrNull(values.string(0)))
         }
+        difference("23-conversion-to-the-same-datum-moves-point") {
+            val point = values.cartesian(0, values.datum(1))
+            val js = Values(JsonArray(listOf(output))).vector(0)
+            assertTrue((js - point.toVector()).length in 0.005..0.02)
+            assertEquals(point, point.toDatum(point.datum))
+            assertEquals(point.toGeodeticPoint(), point.toGeodeticPoint().toDatum(point.datum))
+        }
+        difference("22-equals-across-antimeridian") {
+            assertEquals("false", text)
+            assertTrue(values.point(0).isCloseTo(values.point(1)))
+        }
     }
 
     private val Case.number get() = Values(JsonArray(listOf(output))).double(0)

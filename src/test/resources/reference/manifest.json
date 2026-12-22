@@ -6,16 +6,16 @@
   "cases": {
     "dms": 5750,
     "vector3d": 1989,
-    "spherical": 11398,
+    "spherical": 11396,
     "nvector-spherical": 13240,
     "ellipsoidal": 1480,
-    "datum": 1549,
+    "datum": 1450,
     "referenceframe": 1203,
     "vincenty": 2611,
     "nvector-ellipsoidal": 2759,
-    "utm": 2132,
+    "utm": 2128,
     "mgrs": 3104,
-    "osgridref": 1357,
-    "divergences": 317
+    "osgridref": 1352,
+    "divergences": 327
   }
 }

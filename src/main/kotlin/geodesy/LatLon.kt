@@ -56,10 +56,11 @@ public class LatLon(lat: Double, lon: Double) {
 
     /** Whether [other] has the same latitude and longitude to within [toleranceDegrees]. */
     public fun isCloseTo(other: LatLon, toleranceDegrees: Double = 1e-9): Boolean =
-        abs(lat - other.lat) <= toleranceDegrees && abs(lon - other.lon) <= toleranceDegrees
+        abs(lat - other.lat) <= toleranceDegrees && abs(Dms.wrap180(lon - other.lon)) <= toleranceDegrees
 
     /** Whether [other] is the same point other than for rounding of the last digit. */
-    internal fun coincidesWith(other: LatLon): Boolean = isCloseTo(other, EPSILON)
+    internal fun coincidesWith(other: LatLon): Boolean =
+        abs(lat - other.lat) <= EPSILON && abs(lon - other.lon) <= EPSILON
 
     /** Formats as degrees, minutes and/or seconds with compass directions: `51.4779° N, 000.0015° W`. */
     public fun format(
