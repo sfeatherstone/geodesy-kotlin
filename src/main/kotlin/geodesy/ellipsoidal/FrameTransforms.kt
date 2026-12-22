@@ -2,6 +2,7 @@ package geodesy.ellipsoidal
 
 import geodesy.Vector3d
 import geodesy.internal.toRadians
+import kotlin.jvm.JvmSynthetic
 
 /** Helmert parameters: shifts in mm, scale in ppb, rotations in milliarcseconds. */
 internal class FrameParameters(

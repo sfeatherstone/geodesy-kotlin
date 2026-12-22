@@ -12,6 +12,10 @@ import geodesy.internal.toRadians
 import geodesy.nvector.NORTH_POLE
 import geodesy.nvector.nvector
 import geodesy.nvector.toDegreesLatLon
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cbrt

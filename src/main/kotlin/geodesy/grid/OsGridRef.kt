@@ -15,6 +15,10 @@ import geodesy.internal.toFixed
 import geodesy.internal.toRadians
 import geodesy.internal.toTrimmed
 import geodesy.internal.truncatedDigits
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.pow

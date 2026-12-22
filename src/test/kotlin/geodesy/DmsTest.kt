@@ -107,9 +107,9 @@ class DmsTest {
         "toDMS rnd-up" { assertEquals("051°12.00′", toDms(51.19999999999999, DM)) }
         "toDMS rnd-up" { assertEquals("051°12′00″", toDms(51.19999999999999, DMS)) }
         "toBrng num" { assertEquals("001.0000°", toBrng(1.0)) }
-        "toLocale" { assertEquals("123,456.789", Dms.toLocale("123,456.789", Locale.UK)) }
-        "fromLocale" { assertEquals("51°28′40.12″N", Dms.fromLocale("51°28′40.12″N", Locale.UK)) }
-        "fromLocale" { assertEquals("51°28′40.12″N, 000°00′05.31″W", Dms.fromLocale("51°28′40.12″N, 000°00′05.31″W", Locale.UK)) }
+        "toLocale" { assertEquals("123,456.789", DmsLocale.toLocale("123,456.789", Locale.UK)) }
+        "fromLocale" { assertEquals("51°28′40.12″N", DmsLocale.fromLocale("51°28′40.12″N", Locale.UK)) }
+        "fromLocale" { assertEquals("51°28′40.12″N, 000°00′05.31″W", DmsLocale.fromLocale("51°28′40.12″N, 000°00′05.31″W", Locale.UK)) }
     }
 
     @TestFactory
@@ -229,9 +229,15 @@ class DmsTest {
             assertEquals(expected, List(16) { Dms.compassPoint(it * 22.5) })
         }
         "German locale" {
-            assertEquals("51°28′40,12″N, 0°0′5,31″W", Dms.toLocale("51°28′40.12″N, 0°0′5.31″W", Locale.GERMANY))
-            assertEquals("51°28′40.12″N, 0°0′5.31″W", Dms.fromLocale("51°28′40,12″N, 0°0′5,31″W", Locale.GERMANY))
-            assertEquals("123.456,789", Dms.toLocale("123,456.789", Locale.GERMANY))
+            assertEquals("51°28′40,12″N, 0°0′5,31″W", DmsLocale.toLocale("51°28′40.12″N, 0°0′5.31″W", Locale.GERMANY))
+            assertEquals("51°28′40.12″N, 0°0′5.31″W", DmsLocale.fromLocale("51°28′40,12″N, 0°0′5,31″W", Locale.GERMANY))
+            assertEquals("123.456,789", DmsLocale.toLocale("123,456.789", Locale.GERMANY))
+        }
+        "decimal commas" {
+            assertEquals("51°28′40,12″N, 0°0′5,31″W", Dms.toSeparators("51°28′40.12″N, 0°0′5.31″W", ',', '.'))
+            assertEquals("51°28′40.12″N, 0°0′5.31″W", Dms.fromSeparators("51°28′40,12″N, 0°0′5,31″W", ',', '.'))
+            assertEquals("1.234.567,8", Dms.toSeparators("1,234,567.8", ',', '.'))
+            assertEquals("1,234,567.8", Dms.fromSeparators("1.234.567,8", ',', '.'))
         }
     }
 }

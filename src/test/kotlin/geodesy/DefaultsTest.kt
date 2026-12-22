@@ -16,8 +16,8 @@ class DefaultsTest {
         "Dms.format" { assertEquals("051.4779°", Dms.format(51.4779)) }
         "Dms.formatLongitude" { assertEquals("000.0015°\u202fW", Dms.formatLongitude(-0.0015)) }
         "Dms.formatBearing" { assertEquals("359.0000°", Dms.formatBearing(-1.0)) }
-        "Dms.toLocale" { assertEquals(Dms.toLocale("1,234.5", default), Dms.toLocale("1,234.5")) }
-        "Dms.fromLocale" { assertEquals("1,234.5", Dms.fromLocale(Dms.toLocale("1,234.5"))) }
+        "DmsLocale.toLocale" { assertEquals(DmsLocale.toLocale("1,234.5", default), DmsLocale.toLocale("1,234.5")) }
+        "DmsLocale.fromLocale" { assertEquals("1,234.5", DmsLocale.fromLocale(DmsLocale.toLocale("1,234.5"))) }
         "LatLon.toGeodeticPoint" {
             assertEquals(GeodeticPoint(51.5, -0.1, 0.0, Datum.WGS84), LatLon(51.5, -0.1).toGeodeticPoint())
         }

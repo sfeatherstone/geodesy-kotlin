@@ -3,6 +3,7 @@ package geodesy.reference
 import geodesy.CompassPrecision
 import geodesy.Dms
 import geodesy.DmsFormat
+import geodesy.DmsLocale
 import java.util.Locale
 
 fun dmsFormat(code: String) = when (code) {
@@ -23,8 +24,8 @@ class DmsReferenceTest : ReferenceTest("dms") {
         check("wrap90", exactly) { Dms.wrap90(double(0)) }
         check("wrap180", exactly) { Dms.wrap180(double(0)) }
         check("wrap360", exactly) { Dms.wrap360(double(0)) }
-        check("toLocale", exactly) { Dms.toLocale(string(0), Locale.forLanguageTag(string(1))) }
-        check("fromLocale", exactly) { Dms.fromLocale(string(0), Locale.forLanguageTag(string(1))) }
+        check("toLocale", exactly) { DmsLocale.toLocale(string(0), Locale.forLanguageTag(string(1))) }
+        check("fromLocale", exactly) { DmsLocale.fromLocale(string(0), Locale.forLanguageTag(string(1))) }
     }
 
     private fun Values.formatted(format: (Double, DmsFormat, Int, String) -> String): String {

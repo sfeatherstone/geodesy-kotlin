@@ -4,6 +4,8 @@ import geodesy.ellipsoidal.Datum
 import geodesy.ellipsoidal.GeodeticPoint
 import geodesy.internal.parsing
 import geodesy.internal.toFixed
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 import kotlin.math.floor
 import kotlin.math.pow
 

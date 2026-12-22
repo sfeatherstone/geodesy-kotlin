@@ -8,6 +8,9 @@ import geodesy.EARTH_RADIUS_METRES
 import geodesy.GreatCirclePath
 import geodesy.LatLon
 import geodesy.internal.requireFinite
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 /** Locates a point from the bearings to it from two known points. */
 public fun triangulate(sight1: GreatCirclePath.Heading, sight2: GreatCirclePath.Heading): LatLon {

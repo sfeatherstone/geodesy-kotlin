@@ -12,6 +12,10 @@ import geodesy.internal.toDecimalOrNull
 import geodesy.internal.toDegrees
 import geodesy.internal.toFixed
 import geodesy.internal.toRadians
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 import kotlin.math.abs
 import kotlin.math.asinh
 import kotlin.math.atan

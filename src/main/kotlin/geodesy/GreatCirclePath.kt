@@ -4,6 +4,8 @@
 package geodesy
 
 import geodesy.internal.requireFinite
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 /** A great circle path across the surface of a sphere, defined by a bearing or by an end point. */
 public sealed interface GreatCirclePath {

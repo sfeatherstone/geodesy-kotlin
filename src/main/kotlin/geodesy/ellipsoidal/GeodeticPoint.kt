@@ -9,6 +9,10 @@ import geodesy.Vector3d
 import geodesy.internal.parsing
 import geodesy.internal.requireFinite
 import geodesy.internal.toFixed
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 import kotlin.math.abs
 
 /**

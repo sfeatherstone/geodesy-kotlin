@@ -8,6 +8,8 @@ import geodesy.internal.parsing
 import geodesy.internal.requireFinite
 import geodesy.internal.toFixed
 import geodesy.internal.toTrimmed
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 /**
  * A latitude/longitude point on an ellipsoidal model earth, in a modern [ReferenceFrame] as observed at a

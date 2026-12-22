@@ -43,7 +43,7 @@ class JavaInteropTest {
         assertEquals("000.1000°W", Dms.formatLongitude(-0.1, DmsFormat.DEGREES, 4, ""));
         assertEquals("359.0000°", Dms.formatBearing(-1));
         assertEquals("NE", Dms.compassPoint(24, CompassPrecision.INTERCARDINAL));
-        assertEquals("51,5", Dms.toLocale("51.5", Locale.GERMANY));
+        assertEquals("51,5", DmsLocale.toLocale("51.5", Locale.GERMANY));
         assertEquals(-179, Dms.wrap180(181));
     }
 

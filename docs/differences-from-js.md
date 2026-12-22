@@ -46,6 +46,8 @@ here, other than for 11 and 12.
 - **Grid references** are accepted in lower case, for MGRS as well as OS. `OsGridRef.parse` also accepts what `format`
   and `formatNumeric` give for positions more precise than a metre.
 - **The separator** between degrees, minutes and seconds is a parameter, not a global setting.
+- **`toLocale` and `fromLocale`** are in `DmsLocale`, for the JVM and Android only. `Dms.toSeparators` and
+  `Dms.fromSeparators` do the same with the decimal and grouping separators given.
 
 ## Left out
 

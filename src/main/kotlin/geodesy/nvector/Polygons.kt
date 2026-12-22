@@ -8,6 +8,9 @@ import geodesy.EARTH_RADIUS_METRES
 import geodesy.LatLon
 import geodesy.Vector3d
 import geodesy.internal.requireFinite
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 import kotlin.math.PI
 import kotlin.math.abs
 

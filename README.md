@@ -160,6 +160,7 @@ examples.
 | `a.plus(b)`, `a.cross(b)`, `a.negate()` | `a + b`, `a cross b`, `-a` |
 | `Dms.toLat(51.5)`, `Dms.toBrng(45)` | `Dms.formatLatitude(51.5)`, `Dms.formatBearing(45.0)` |
 | `Dms.separator = ''` | `separator = ""` on each call |
+| `Dms.toLocale(s)`, `Dms.fromLocale(s)` | `DmsLocale.toLocale(s)`, `DmsLocale.fromLocale(s)` |
 
 ## Development
 

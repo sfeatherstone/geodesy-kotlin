@@ -1,5 +1,8 @@
 package geodesy.ellipsoidal
 
+import kotlin.jvm.JvmField
+import kotlin.jvm.JvmStatic
+
 /**
  * An ellipsoid approximating the shape of the earth.
  *

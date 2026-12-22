@@ -5,8 +5,8 @@ import geodesy.internal.parsing
 import geodesy.internal.requireFinite
 import geodesy.internal.toDecimalOrNull
 import geodesy.internal.toFixed
-import java.text.DecimalFormatSymbols
-import java.util.Locale
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 import kotlin.math.abs
 import kotlin.math.floor
 
@@ -50,7 +50,7 @@ public object Dms {
      * a compass direction (NSEW), with a variety of separators. Examples: `-3.62`, `3 37 12W`,
      * `3°37′12″W`. The result is not normalised to any range.
      *
-     * The decimal separator must be a dot; see [fromLocale] for others.
+     * The decimal separator must be a dot; see [fromSeparators] for others.
      *
      * @throws IllegalArgumentException if [text] cannot be understood.
      */
@@ -154,34 +154,26 @@ public object Dms {
     }
 
     /**
-     * Converts decimal separators from [locale]'s to dots, so that the result can be parsed: with a
-     * German locale `51°28′40,12″N` gives `51°28′40.12″N`. Grouping separators become commas.
+     * Converts numbers written with other separators to a [decimal] dot, so that the result can be parsed: with a
+     * decimal comma `51°28′40,12″N` gives `51°28′40.12″N`. [grouping] separators, as in 1.234.567, become commas.
+     *
+     * On the JVM and Android, `DmsLocale` does this for a locale.
      */
     @JvmStatic
-    @JvmOverloads
-    public fun fromLocale(text: String, locale: Locale = Locale.getDefault()): String {
-        val symbols = DecimalFormatSymbols.getInstance(locale)
-        return swapSeparators(text, symbols.groupingSeparator to ',', symbols.decimalSeparator to '.')
-    }
+    public fun fromSeparators(text: String, decimal: Char, grouping: Char): String =
+        swapSeparators(text, mapOf(grouping to ',', decimal to '.'))
 
-    /** Converts decimal dots, and any grouping commas, to the separators used by [locale]. */
+    /** Converts decimal dots, and any grouping commas, to the [decimal] and [grouping] separators given. */
     @JvmStatic
-    @JvmOverloads
-    public fun toLocale(text: String, locale: Locale = Locale.getDefault()): String {
-        val symbols = DecimalFormatSymbols.getInstance(locale)
-        return swapSeparators(text, ',' to symbols.groupingSeparator, '.' to symbols.decimalSeparator)
-    }
+    public fun toSeparators(text: String, decimal: Char, grouping: Char): String =
+        swapSeparators(text, mapOf(',' to grouping, '.' to decimal))
 
     /** Swaps separators which are within a number, leaving any between numbers alone. */
-    private fun swapSeparators(text: String, vararg swaps: Pair<Char, Char>): String {
-        val replacements = mapOf(*swaps)
-        return String(
-            CharArray(text.length) { i ->
-                val withinNumber = text.getOrNull(i - 1).isDigit() && text.getOrNull(i + 1).isDigit()
-                if (withinNumber) replacements[text[i]] ?: text[i] else text[i]
-            },
-        )
-    }
+    private fun swapSeparators(text: String, replacements: Map<Char, Char>): String =
+        CharArray(text.length) { i ->
+            val withinNumber = text.getOrNull(i - 1).isDigit() && text.getOrNull(i + 1).isDigit()
+            if (withinNumber) replacements[text[i]] ?: text[i] else text[i]
+        }.concatToString()
 
     private fun Char?.isDigit() = this != null && this in '0'..'9'
 

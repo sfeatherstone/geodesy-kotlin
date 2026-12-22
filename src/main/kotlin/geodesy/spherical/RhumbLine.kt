@@ -13,6 +13,9 @@ import geodesy.LatLon
 import geodesy.internal.requireFinite
 import geodesy.internal.toDegrees
 import geodesy.internal.toRadians
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2

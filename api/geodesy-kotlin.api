@@ -33,14 +33,10 @@ public final class geodesy/Dms {
 	public static final fun formatLongitude (DLgeodesy/DmsFormat;I)Ljava/lang/String;
 	public static final fun formatLongitude (DLgeodesy/DmsFormat;ILjava/lang/String;)Ljava/lang/String;
 	public static synthetic fun formatLongitude$default (DLgeodesy/DmsFormat;ILjava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
-	public static final fun fromLocale (Ljava/lang/String;)Ljava/lang/String;
-	public static final fun fromLocale (Ljava/lang/String;Ljava/util/Locale;)Ljava/lang/String;
-	public static synthetic fun fromLocale$default (Ljava/lang/String;Ljava/util/Locale;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun fromSeparators (Ljava/lang/String;CC)Ljava/lang/String;
 	public static final fun parse (Ljava/lang/String;)D
 	public static final fun parseOrNull (Ljava/lang/String;)Ljava/lang/Double;
-	public static final fun toLocale (Ljava/lang/String;)Ljava/lang/String;
-	public static final fun toLocale (Ljava/lang/String;Ljava/util/Locale;)Ljava/lang/String;
-	public static synthetic fun toLocale$default (Ljava/lang/String;Ljava/util/Locale;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun toSeparators (Ljava/lang/String;CC)Ljava/lang/String;
 	public static final fun wrap180 (D)D
 	public static final fun wrap360 (D)D
 	public static final fun wrap90 (D)D
@@ -54,6 +50,16 @@ public final class geodesy/DmsFormat : java/lang/Enum {
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lgeodesy/DmsFormat;
 	public static fun values ()[Lgeodesy/DmsFormat;
+}
+
+public final class geodesy/DmsLocale {
+	public static final field INSTANCE Lgeodesy/DmsLocale;
+	public static final fun fromLocale (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun fromLocale (Ljava/lang/String;Ljava/util/Locale;)Ljava/lang/String;
+	public static synthetic fun fromLocale$default (Ljava/lang/String;Ljava/util/Locale;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun toLocale (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun toLocale (Ljava/lang/String;Ljava/util/Locale;)Ljava/lang/String;
+	public static synthetic fun toLocale$default (Ljava/lang/String;Ljava/util/Locale;ILjava/lang/Object;)Ljava/lang/String;
 }
 
 public final class geodesy/Geodesy {

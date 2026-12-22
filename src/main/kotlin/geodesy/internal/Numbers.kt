@@ -1,9 +1,6 @@
 package geodesy.internal
 
-import java.math.BigDecimal
-import java.math.RoundingMode
 import kotlin.math.PI
-import kotlin.math.abs
 
 /** Difference between 1 and the next larger double. */
 internal const val EPSILON: Double = 2.220446049250313E-16
@@ -22,7 +19,7 @@ internal fun Double.toDegrees(): Double = this * 180 / PI
 internal fun Double.toFixed(decimals: Int): String {
     require(decimals >= 0) { "invalid number of decimals ‘$decimals’" }
     if (!isFinite()) return toString()
-    val digits = BigDecimal(abs(this)).setScale(decimals, RoundingMode.HALF_UP).toPlainString()
+    val digits = Decimal.exact(this).rounded(decimals).toString()
     return if (this < 0) "-$digits" else digits
 }
 
@@ -31,8 +28,8 @@ internal fun Double.roundTo(decimals: Int): Double = toFixed(decimals).toDouble(
 
 /** Formats without trailing zeros, but with at least [minDecimals] and at most [maxDecimals] decimals. */
 internal fun Double.toTrimmed(minDecimals: Int, maxDecimals: Int): String {
-    val stripped = BigDecimal(toString()).setScale(maxDecimals, RoundingMode.HALF_UP).stripTrailingZeros()
-    return stripped.setScale(maxOf(stripped.scale(), minDecimals)).toPlainString()
+    val digits = Decimal.shortest(this).rounded(maxDecimals).trimmed(minDecimals).toString()
+    return if (this < 0 && digits.any { it in '1'..'9' }) "-$digits" else digits
 }
 
 private val decimalNumber = Regex("""[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?""")
@@ -48,7 +45,7 @@ internal fun String.toDecimalOrNull(): Double? =
  * This works on the decimal digits, as dividing by powers of ten can give a number just below the right one.
  */
 internal fun Double.truncatedDigits(integerDigits: Int, decimals: Int): String {
-    val digits = BigDecimal(toString()).movePointRight(decimals).toBigInteger().toString()
+    val digits = Decimal.shortest(this).digitsTo(decimals)
     val width = integerDigits + decimals
     return digits.padStart(width, '0').takeLast(width)
 }

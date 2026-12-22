@@ -2,6 +2,7 @@ package geodesy.reference
 
 import geodesy.Dms
 import geodesy.DmsFormat
+import geodesy.DmsLocale
 import geodesy.EARTH_RADIUS_METRES
 import geodesy.LatLon
 import geodesy.Vector3d
@@ -107,7 +108,7 @@ class KnownDivergencesTest {
         difference("13-locale-converts-first-number-only") {
             val (function, original, language) = (0..2).map(values::string)
             val kotlin = Locale.forLanguageTag(language).let {
-                if (function == "toLocale") Dms.toLocale(original, it) else Dms.fromLocale(original, it)
+                if (function == "toLocale") DmsLocale.toLocale(original, it) else DmsLocale.fromLocale(original, it)
             }
             val (from, to) = if (function == "toLocale") '.' to ',' else ',' to '.'
             val (first, second) = original.split(", ")

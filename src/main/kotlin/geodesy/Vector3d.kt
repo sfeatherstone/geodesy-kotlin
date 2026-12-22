@@ -2,6 +2,8 @@ package geodesy
 
 import geodesy.internal.toFixed
 import geodesy.internal.toRadians
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmSynthetic
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin

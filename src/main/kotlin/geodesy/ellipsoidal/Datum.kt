@@ -2,6 +2,10 @@ package geodesy.ellipsoidal
 
 import geodesy.Vector3d
 import geodesy.internal.toRadians
+import kotlin.jvm.JvmField
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
+import kotlin.jvm.JvmSynthetic
 
 /**
  * A (historical) geodetic datum: an ellipsoid, and how it is placed relative to WGS84.
