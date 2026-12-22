@@ -1,0 +1,21 @@
+{
+  "library": "geodesy 2.4.0",
+  "commit": "3a4a50304b4f533d84f835d7295de27054c199b6",
+  "node": "v26.12.1",
+  "seed": 20261222,
+  "cases": {
+    "dms": 5750,
+    "vector3d": 1989,
+    "spherical": 11398,
+    "nvector-spherical": 13240,
+    "ellipsoidal": 1480,
+    "datum": 1549,
+    "referenceframe": 1203,
+    "vincenty": 2611,
+    "nvector-ellipsoidal": 2759,
+    "utm": 2132,
+    "mgrs": 3104,
+    "osgridref": 1384,
+    "divergences": 277
+  }
+}
