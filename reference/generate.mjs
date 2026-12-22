@@ -420,7 +420,7 @@ record('osgridref', 'toLatLon', gridRefs.map(g => [ ...g, pick([ 'WGS84', 'OSGB3
 const gridRefDigits = [ ...gridRefs, [ 0, 0 ], [ 700e3, 1300e3 ], [ 651409.9999, 313177.0005 ], [ 1, 1 ] ].map(g => [ ...g, pick([ 0, 2, 4, 6, 8, 10, 12, 14, 16 ]) ]);
 const gridRefToString = (e, n, digits) => new OsGridRef(e, n).toString(digits);
 /** Whether digits are other than those of the coordinate, which can be when dividing by a fraction of a metre. */
-const wrongDigits = ([ e, n, digits ]) => digits > 10 && gridRefToString(e, n, digits).slice(3) != [ e, n ].map(x => x.toFixed(4).padStart(11, '0').slice(1).replace('.', '').slice(0, digits / 2)).join(' ');
+const wrongDigits = ([ e, n, digits ]) => digits > 10 && gridRefToString(e, n, digits).slice(3) != [ e, n ].map(x => x.toFixed(4).padStart(10, '0').slice(-10).replace('.', '').slice(0, digits / 2)).join(' ');
 record('osgridref', 'toString', gridRefDigits.filter(g => !wrongDigits(g)), gridRefToString);
 diverge('19-os-grid-digits-below-a-metre', gridRefDigits.filter(wrongDigits), gridRefToString);
 const gridText = gridRefs.slice(0, 200).map(g => { const t = new OsGridRef(...g).toString(pick([ 2, 4, 6, 8, 10 ])); return random() < 0.5 ? t : t.replaceAll(' ', ''); });

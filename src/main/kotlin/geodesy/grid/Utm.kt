@@ -213,10 +213,11 @@ public class Utm private constructor(
         internal fun of(point: GeodeticPoint, zoneOverride: Int?): Utm {
             require(point.lat in -80.0..84.0) { "latitude ${point.lat} is outside UTM limits" }
             require(zoneOverride == null || zoneOverride in 1..60) { "invalid UTM zone ‘$zoneOverride’" }
-            val zone = zoneOverride ?: zoneOf(point)
+            val lon = if (point.lon == 180.0) -180.0 else point.lon // in zone 1, not 61
+            val zone = zoneOverride ?: zoneOf(point.lat, lon)
 
             val φ = point.lat.toRadians() // latitude ± from equator
-            val λ = point.lon.toRadians() - centralMeridian(zone) // longitude ± from central meridian
+            val λ = lon.toRadians() - centralMeridian(zone) // longitude ± from central meridian
 
             // ---- easting, northing: Karney 2011 Eq 7-14, 29, 35:
 
@@ -251,10 +252,9 @@ public class Utm private constructor(
         }
 
         /** The zone that a point is in, with exceptions for Norway and Svalbard. */
-        private fun zoneOf(point: GeodeticPoint): Int {
-            val lon = point.lon
-            val zone = floor((lon + 180) / 6).toInt() % 60 + 1 // longitude 180° is the same as -180°
-            return when (Mgrs.bandOf(point.lat)) {
+        private fun zoneOf(lat: Double, lon: Double): Int {
+            val zone = floor((lon + 180) / 6).toInt() + 1
+            return when (Mgrs.bandOf(lat)) {
                 'V' -> if (zone == 31 && lon >= 3) 32 else zone
 
                 'X' -> when (zone) {

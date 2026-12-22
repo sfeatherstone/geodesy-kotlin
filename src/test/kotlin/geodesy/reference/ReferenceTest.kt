@@ -57,6 +57,7 @@ class Values(private val array: JsonArray) {
 data class Case(val input: JsonArray, val output: JsonElement) {
     val values get() = Values(input)
     val isError get() = output is JsonObject
+    val error get() = output.jsonObject.getValue("error").jsonPrimitive.content
 }
 
 fun loadReference(file: String): Map<String, List<Case>> {
