@@ -52,7 +52,7 @@ class JavaReadmeTest {
 
     @Test
     void everyExampleIsChecked() throws IOException {
-        String source = Files.readString(Path.of("src/test/java/interop/JavaReadmeTest.java"));
+        String source = Files.readString(Path.of("src/jvmTest/java/interop/JavaReadmeTest.java"));
         String readme = Files.readString(Path.of("README-java.md"));
         int count = 0;
         var blocks = Pattern.compile("```java\n(.*?)```", Pattern.DOTALL).matcher(readme);

@@ -10,7 +10,7 @@ import kotlin.test.assertTrue
 
 /**
  * Checks that everything public is convenient to use from Java, by looking at the compiled classes.
- * Tests which use the library from Java are in `src/test/java`.
+ * Tests which use the library from Java are in `src/jvmTest/java`.
  */
 class JavaApiTest {
     private val root = File(LatLon::class.java.protectionDomain.codeSource.location.toURI())

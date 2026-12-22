@@ -1,7 +1,7 @@
 /*
  * Records results from the original JavaScript geodesy library, for the Kotlin comparison tests.
  *
- *   node reference/generate.mjs --source ../geodesy           write src/test/resources/reference/*.json
+ *   node reference/generate.mjs --source ../geodesy           write src/jvmTest/resources/reference/*.json
  *   node reference/generate.mjs --source ../geodesy --check   compare against the recorded files instead
  *
  * Each file holds { function: [ { in: [ ... ], out: ... }, ... ] }. Points are [ lat, lon ] or
@@ -19,7 +19,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const args = process.argv.slice(2);
 const check = args.includes('--check');
 const source = resolve(args.includes('--source') ? args[args.indexOf('--source') + 1] : '../geodesy');
-const outDir = join(dirname(fileURLToPath(import.meta.url)), '../src/test/resources/reference');
+const outDir = join(dirname(fileURLToPath(import.meta.url)), '../src/jvmTest/resources/reference');
 const SEED = 20261222;
 
 const load = file => import(pathToFileURL(join(source, file)).href);

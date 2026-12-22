@@ -83,7 +83,7 @@ class ReadmeTest {
 
     @Test
     fun `every example is checked`() {
-        val source = File("src/test/kotlin/geodesy/ReadmeTest.kt").readText()
+        val source = File("src/jvmTest/kotlin/geodesy/ReadmeTest.kt").readText()
         val lines = Regex("```kotlin\n(.*?)```", RegexOption.DOT_MATCHES_ALL).findAll(File("README.md").readText())
             .flatMap { it.groupValues[1].lines() }.filter { it.isNotBlank() && !it.startsWith("import ") }.toList()
         assertTrue(lines.size > 20)

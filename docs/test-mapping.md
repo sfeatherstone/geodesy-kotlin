@@ -19,8 +19,8 @@ values of the wrong type, which the compiler now does.
 | `vector3d-tests.js` | `Vector3dTest` | 28 | 17 | 11 | 5 |
 
 This table was made by comparing the names of the tests that each suite ran. As well as these, `LatLonTest`, `DefaultsTest`,
-`NumbersTest`, `DecimalTest` and `ReadmeTest` are only in Kotlin, and `src/test/kotlin/geodesy/reference` compares results with those
-recorded from JavaScript. `JavaApiTest` and `src/test/java` check that the library is convenient to use from Java.
+`NumbersTest`, `DecimalTest` and `ReadmeTest` are only in Kotlin, and `src/jvmTest/kotlin/geodesy/reference` compares results with those
+recorded from JavaScript. `JavaApiTest` and `src/jvmTest/java` check that the library is convenient to use from Java.
 
 ## Ported with different expectations
 

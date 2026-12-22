@@ -1,6 +1,6 @@
 # Differences from the JavaScript library
 
-This compares with geodesy 2.4.0, commit `3a4a503`. For everything else, `src/test/kotlin/geodesy/reference` checks that
+This compares with geodesy 2.4.0, commit `3a4a503`. For everything else, `src/jvmTest/kotlin/geodesy/reference` checks that
 results are the same.
 
 ## Bugs fixed
