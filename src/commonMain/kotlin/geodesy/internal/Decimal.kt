@@ -1,6 +1,7 @@
 package geodesy.internal
 
 import kotlin.math.abs
+import kotlin.math.floor
 
 /**
  * A decimal number of any precision, equal to [digits] / 10^[scale]. It has no sign, and [scale] is not negative.
@@ -50,9 +51,8 @@ internal class Decimal private constructor(private val digits: String, private v
             // value = m⋅2^e, and if e is negative that is m⋅5^-e / 10^-e
             val twos = mantissa.countTrailingZeroBits()
             val e = maxOf(biased, 1) - EXPONENT_BIAS + twos
-            val number = Natural(mantissa ushr twos)
-            if (e < 0) number.multiply(5, -e) else number.multiply(2, e)
-            return Decimal(number.toString(), maxOf(0, -e))
+            val digits = multiply((mantissa ushr twos).toDouble(), if (e < 0) 5 else 2, abs(e))
+            return Decimal(digits, maxOf(0, -e))
         }
 
         /** A finite number as it is usually written, without its sign: 0.1 is 0.1. */
@@ -75,40 +75,41 @@ internal class Decimal private constructor(private val digits: String, private v
     }
 }
 
-/** A whole number of any size, which can only be multiplied. */
-private class Natural(value: Long) {
-    // in base 10^9, least significant first
-    private val parts = mutableListOf(value % BASE, value / BASE)
+/**
+ * The digits of [number]⋅[factor]^[power] exactly, for a whole number below 2^53 and a factor of 2 or 5.
+ *
+ * This uses doubles, which are exact for whole numbers up to 2^53, as `Long` is very slow in JavaScript.
+ */
+private fun multiply(number: Double, factor: Int, power: Int): String {
+    // parts of 7 digits, least significant first: the number has up to 3, and each step below adds at most one more
+    val parts = DoubleArray(4 + power / STEP_POWER)
+    parts[0] = number % BASE
+    parts[1] = floor(number / BASE) % BASE
+    parts[2] = floor(number / BASE / BASE)
+    var size = 3
 
-    /** Multiplies by [factor]^[power], for a small factor. */
-    fun multiply(factor: Int, power: Int) {
-        // as many at once as will fit: products of two parts are less than 10^18, so can’t overflow
-        var step = 1L
-        repeat(power) {
-            if (step * factor >= BASE) {
-                multiply(step)
-                step = 1
-            }
-            step *= factor
+    fun multiplyBy(n: Double) {
+        var carry = 0.0
+        for (i in 0..<size) {
+            val product = parts[i] * n + carry // less than 10^14
+            carry = floor(product / BASE)
+            parts[i] = product - carry * BASE
         }
-        multiply(step)
+        if (carry > 0) parts[size++] = carry
     }
 
-    private fun multiply(n: Long) {
-        var carry = 0L
-        for (i in parts.indices) {
-            val product = parts[i] * n + carry
-            parts[i] = product % BASE
-            carry = product / BASE
-        }
-        if (carry > 0) parts += carry
-    }
+    var step = 1.0
+    repeat(STEP_POWER) { step *= factor }
+    repeat(power / STEP_POWER) { multiplyBy(step) }
+    var rest = 1.0
+    repeat(power % STEP_POWER) { rest *= factor }
+    multiplyBy(rest)
 
-    override fun toString(): String =
-        parts.asReversed().joinToString("") { it.toString().padStart(BASE_DIGITS, '0') }.trimStart('0')
-
-    private companion object {
-        const val BASE = 1_000_000_000L
-        const val BASE_DIGITS = 9
-    }
+    return buildString {
+        for (i in size - 1 downTo 0) append(parts[i].toInt().toString().padStart(BASE_DIGITS, '0'))
+    }.trimStart('0')
 }
+
+private const val BASE = 1e7
+private const val BASE_DIGITS = 7
+private const val STEP_POWER = 10 // 5^10 is less than BASE
