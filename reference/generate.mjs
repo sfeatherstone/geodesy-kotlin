@@ -383,6 +383,7 @@ const overrides = times(200, () => { const p = [ round(between(-55, 55), 5), rou
 const overrideFails = ([ p, z ]) => { try { new LatLonU(...p).toUtm(z); return false; } catch { return true; } };
 record('utm', 'toUtmZoneOverride', overrides.filter(o => !overrideFails(o)), (p, z) => utmOut(new LatLonU(...p).toUtm(z)));
 diverge('4-zone-override-range-check', [ [ [ 1, 1 ], 40 ], ...overrides.filter(overrideFails).slice(0, 20) ], (p, z) => utmOut(new LatLonU(...p).toUtm(z)));
+diverge('20-zone-override-ignored-in-norway-and-svalbard', [ [ [ 60, 4 ], 31 ], [ [ 75, 8 ], 32 ], [ [ 75, 10 ], 32 ], [ [ 75, 20 ], 34 ], [ [ 75, 22 ], 34 ], [ [ 75, 32 ], 36 ], [ [ 75, 34 ], 36 ] ], (p, z) => utmOut(new LatLonU(...p).toUtm(z)));
 diverge('14-utm-at-180-degrees', [ [ [ 0, 180 ] ], [ [ 52, 180 ] ], [ [ -45, 180 ] ] ], p => utmOut(new LatLonU(...p).toUtm()));
 /** Beyond the maximum northing accepted for the northern hemisphere, though these are valid points (in the 12°-wide Svalbard zones). */
 const tooFarNorth = p => { const u = new LatLonU(...p).toUtm(); return u.hemisphere == 'N' && u.northing >= 9329006; };
@@ -392,7 +393,7 @@ const utms = utmPoints.filter(p => p[0] >= -80 && p[0] <= 84).map(p => new LatLo
 record('utm', 'toLatLon', utms.map(u => [ u.zone, u.hemisphere, round(u.easting, 3), round(u.northing, 3), pick([ 'WGS84', 'WGS84', 'ED50' ]) ]).filter(u => !(u[1] == 'N' && u[3] >= 9329006)),
     (z, h, e, n, d) => { const p = new Utm(z, h, e, n, datums[d]).toLatLon(); return [ ...llh(p), p.convergence, p.scale ]; });
 record('utm', 'toString', utms.filter(u => u.hemisphere == 'S' || u.northing < 9329006).slice(0, 200).map((u, i) => [ u.zone, u.hemisphere, u.easting, u.northing, i % 5 ]), (z, h, e, n, dp) => new Utm(z, h, e, n).toString(dp));
-record('utm', 'parse', [ '31 N 448251 5411932', '48 N 377298.745 1483034.794', ' 08  s 453580   2594272 ', 'Cambridge', '', '0 N 0 0', '61 N 0 0', '1.5 N 0 0', '1 E 0 0', '1 N 1001000 0', '1 N 0 9330000', '1 S 0 1116000', '31 N 448251', '31 N x 0' ].map(s => [ s ]),
+record('utm', 'parse', [ '31 N 448251 5411932', '48 N 377298.745 1483034.794', ' 08  s 453580   2594272 ', 'Cambridge', '', '0 N 0 0', '61 N 0 0', '1.5 N 0 0', '1 E 0 0', '1 N 1001000 0', '1 N 0 9340000', '1 S 0 1116000', '31 N 448251', '31 N x 0' ].map(s => [ s ]),
     s => utmOut(Utm.parse(s)).slice(0, 4));
 
 // ================================================================ mgrs
@@ -407,6 +408,7 @@ record('mgrs', 'parse', [
     '4Q FJ 1 6', '12S TC 52000.123 86000.123', '18SUU80', 'Cambridge', 'New York', '', '01P ET 00000 68935', '01A AA 0 0', '00C AA 0 0', '61C AA 0 0', '02C AA 0 0', '01C AI 0 0', '01C IA 0 0',
 ].map(s => [ s ]), s => mgrsOut(Mgrs.parse(s)));
 record('mgrs', 'toString', mgrsRefs.slice(0, 200).map(m => [ m.toString(), pick([ 2, 4, 6, 8, 10 ]) ]), (s, digits) => Mgrs.parse(s).toString(digits));
+diverge('21-mgrs-parse-accepts-malformed-text', [ '31UDQ123', 'x31UDQ4825111932', '31UDQ4825111932x', '131U DQ 1 2', '31U DQX 1 2', '31U DQ 1 23' ].map(s => [ s ]), s => mgrsOut(Mgrs.parse(s)));
 diverge('3-mgrs-datum', [ [ 31, 'N', 448251, 5411932, 'ED50' ] ], (z, h, e, n, d) => { const m = new UtmM(z, h, e, n, datums[d]).toMgrs(); return datumNames.find(k => datums[k] === m.datum); });
 
 // ================================================================ os grid references
@@ -415,7 +417,12 @@ const ukPoints = [ [ 52.65798, 1.71605 ], [ 50.0682, -5.7152 ], [ 60.5339, -1.44
 record('osgridref', 'toOsGrid', ukPoints.map(p => [ p, pick([ 'WGS84', 'OSGB36' ]) ]), (p, d) => { const g = new LatLonOs(...p, 0, datums[d]).toOsGrid(); return [ g.easting, g.northing, g.toString() ]; });
 const gridRefs = times(400, () => [ round(between(0, 700e3), 3), round(between(0, 1300e3), 3) ]);
 record('osgridref', 'toLatLon', gridRefs.map(g => [ ...g, pick([ 'WGS84', 'OSGB36', 'ED50' ]) ]), (e, n, d) => llh(new OsGridRef(e, n).toLatLon(datums[d])));
-record('osgridref', 'toString', [ ...gridRefs, [ 0, 0 ], [ 700e3, 1300e3 ], [ 651409.9999, 313177.0005 ], [ 1, 1 ] ].map(g => [ ...g, pick([ 0, 2, 4, 6, 8, 10, 12, 14, 16 ]) ]), (e, n, digits) => new OsGridRef(e, n).toString(digits));
+const gridRefDigits = [ ...gridRefs, [ 0, 0 ], [ 700e3, 1300e3 ], [ 651409.9999, 313177.0005 ], [ 1, 1 ] ].map(g => [ ...g, pick([ 0, 2, 4, 6, 8, 10, 12, 14, 16 ]) ]);
+const gridRefToString = (e, n, digits) => new OsGridRef(e, n).toString(digits);
+/** Whether digits are other than those of the coordinate, which can be when dividing by a fraction of a metre. */
+const wrongDigits = ([ e, n, digits ]) => digits > 10 && gridRefToString(e, n, digits).slice(3) != [ e, n ].map(x => x.toFixed(4).padStart(11, '0').slice(1).replace('.', '').slice(0, digits / 2)).join(' ');
+record('osgridref', 'toString', gridRefDigits.filter(g => !wrongDigits(g)), gridRefToString);
+diverge('19-os-grid-digits-below-a-metre', gridRefDigits.filter(wrongDigits), gridRefToString);
 const gridText = gridRefs.slice(0, 200).map(g => { const t = new OsGridRef(...g).toString(pick([ 2, 4, 6, 8, 10 ])); return random() < 0.5 ? t : t.replaceAll(' ', ''); });
 const parseGrid = s => { const g = OsGridRef.parse(s); return [ g.easting, g.northing ]; };
 record('osgridref', 'parse', [

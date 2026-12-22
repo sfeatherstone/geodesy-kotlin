@@ -41,6 +41,18 @@ private val decimalNumber = Regex("""[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?""")
 internal fun String.toDecimalOrNull(): Double? =
     trim().takeIf(decimalNumber::matches)?.toDouble()?.takeIf(Double::isFinite)
 
+/**
+ * The digits of a positive number, from [integerDigits] before the decimal point (without any above that) to [decimals]
+ * after it, or before it if negative. These are truncated, not rounded: 12345.678 with 4 and 2 gives 234567.
+ *
+ * This works on the decimal digits, as dividing by powers of ten can give a number just below the right one.
+ */
+internal fun Double.truncatedDigits(integerDigits: Int, decimals: Int): String {
+    val digits = BigDecimal(toString()).movePointRight(decimals).toBigInteger().toString()
+    val width = integerDigits + decimals
+    return digits.padStart(width, '0').takeLast(width)
+}
+
 /** Left-pads the integer part of a formatted number with zeros. */
 internal fun String.padInteger(width: Int): String = padStart(width + length - substringBefore('.').length, '0')
 

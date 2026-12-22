@@ -34,6 +34,15 @@ class NumbersTest {
     }
 
     @TestFactory
+    fun truncatedDigits() = cases {
+        "drops higher digits" { assertEquals("234567", 12345.678.truncatedDigits(4, 2)) }
+        "drops integer digits" { assertEquals("12", 12999.0.truncatedDigits(5, -3)) }
+        "pads with zeros" { assertEquals("00012", 1.2.truncatedDigits(4, 1)) }
+        "not below the right number" { assertEquals("3", 0.3.truncatedDigits(0, 1)) } // 0.3 / 0.1 is 2.9999999999999996
+        "very small" { assertEquals("00000", 1e-10.truncatedDigits(5, 0)) }
+    }
+
+    @TestFactory
     fun toDecimalOrNull() = cases {
         for ((text, value) in listOf("1" to 1.0, " -1.5 " to -1.5, "+.5" to 0.5, "5." to 5.0, "1e3" to 1000.0)) {
             "‘$text’" { assertEquals(value, text.toDecimalOrNull()) }

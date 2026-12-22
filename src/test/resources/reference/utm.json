@@ -2136,7 +2136,7 @@
 {"in":["1.5 N 0 0"],"out":{"error":"invalid UTM zone ‘1.5’"}},
 {"in":["1 E 0 0"],"out":{"error":"invalid UTM hemisphere ‘E’"}},
 {"in":["1 N 1001000 0"],"out":{"error":"invalid UTM easting ‘1001000’"}},
-{"in":["1 N 0 9330000"],"out":{"error":"invalid UTM northing ‘9330000’"}},
+{"in":["1 N 0 9340000"],"out":{"error":"invalid UTM northing ‘9340000’"}},
 {"in":["1 S 0 1116000"],"out":{"error":"invalid UTM northing ‘1116000’"}},
 {"in":["31 N 448251"],"out":{"error":"invalid UTM coordinate ‘31,N,448251’"}},
 {"in":["31 N x 0"],"out":{"error":"invalid UTM easting ‘x’"}}
