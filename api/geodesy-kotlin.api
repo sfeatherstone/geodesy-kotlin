@@ -1,0 +1,782 @@
+public final class geodesy/CompassPrecision : java/lang/Enum {
+	public static final field CARDINAL Lgeodesy/CompassPrecision;
+	public static final field INTERCARDINAL Lgeodesy/CompassPrecision;
+	public static final field SECONDARY_INTERCARDINAL Lgeodesy/CompassPrecision;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lgeodesy/CompassPrecision;
+	public static fun values ()[Lgeodesy/CompassPrecision;
+}
+
+public final class geodesy/Dms {
+	public static final field DEFAULT_SEPARATOR Ljava/lang/String;
+	public static final field INSTANCE Lgeodesy/Dms;
+	public static final fun compassPoint (D)Ljava/lang/String;
+	public static final fun compassPoint (DLgeodesy/CompassPrecision;)Ljava/lang/String;
+	public static synthetic fun compassPoint$default (DLgeodesy/CompassPrecision;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun format (D)Ljava/lang/String;
+	public static final fun format (DLgeodesy/DmsFormat;)Ljava/lang/String;
+	public static final fun format (DLgeodesy/DmsFormat;I)Ljava/lang/String;
+	public static final fun format (DLgeodesy/DmsFormat;ILjava/lang/String;)Ljava/lang/String;
+	public static synthetic fun format$default (DLgeodesy/DmsFormat;ILjava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun formatBearing (D)Ljava/lang/String;
+	public static final fun formatBearing (DLgeodesy/DmsFormat;)Ljava/lang/String;
+	public static final fun formatBearing (DLgeodesy/DmsFormat;I)Ljava/lang/String;
+	public static final fun formatBearing (DLgeodesy/DmsFormat;ILjava/lang/String;)Ljava/lang/String;
+	public static synthetic fun formatBearing$default (DLgeodesy/DmsFormat;ILjava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun formatLatitude (D)Ljava/lang/String;
+	public static final fun formatLatitude (DLgeodesy/DmsFormat;)Ljava/lang/String;
+	public static final fun formatLatitude (DLgeodesy/DmsFormat;I)Ljava/lang/String;
+	public static final fun formatLatitude (DLgeodesy/DmsFormat;ILjava/lang/String;)Ljava/lang/String;
+	public static synthetic fun formatLatitude$default (DLgeodesy/DmsFormat;ILjava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun formatLongitude (D)Ljava/lang/String;
+	public static final fun formatLongitude (DLgeodesy/DmsFormat;)Ljava/lang/String;
+	public static final fun formatLongitude (DLgeodesy/DmsFormat;I)Ljava/lang/String;
+	public static final fun formatLongitude (DLgeodesy/DmsFormat;ILjava/lang/String;)Ljava/lang/String;
+	public static synthetic fun formatLongitude$default (DLgeodesy/DmsFormat;ILjava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun fromLocale (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun fromLocale (Ljava/lang/String;Ljava/util/Locale;)Ljava/lang/String;
+	public static synthetic fun fromLocale$default (Ljava/lang/String;Ljava/util/Locale;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun parse (Ljava/lang/String;)D
+	public static final fun parseOrNull (Ljava/lang/String;)Ljava/lang/Double;
+	public static final fun toLocale (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun toLocale (Ljava/lang/String;Ljava/util/Locale;)Ljava/lang/String;
+	public static synthetic fun toLocale$default (Ljava/lang/String;Ljava/util/Locale;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun wrap180 (D)D
+	public static final fun wrap360 (D)D
+	public static final fun wrap90 (D)D
+}
+
+public final class geodesy/DmsFormat : java/lang/Enum {
+	public static final field DEGREES Lgeodesy/DmsFormat;
+	public static final field DEGREES_MINUTES Lgeodesy/DmsFormat;
+	public static final field DEGREES_MINUTES_SECONDS Lgeodesy/DmsFormat;
+	public final fun getDefaultDecimals ()I
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lgeodesy/DmsFormat;
+	public static fun values ()[Lgeodesy/DmsFormat;
+}
+
+public final class geodesy/Geodesy {
+	public static final field EARTH_RADIUS_METRES D
+	public static final field METRES_PER_MILE D
+	public static final field METRES_PER_NAUTICAL_MILE D
+	public static final fun heading (Lgeodesy/LatLon;D)Lgeodesy/GreatCirclePath$Heading;
+	public static final fun towards (Lgeodesy/LatLon;Lgeodesy/LatLon;)Lgeodesy/GreatCirclePath$Segment;
+}
+
+public abstract interface class geodesy/GreatCirclePath {
+	public abstract fun getStart ()Lgeodesy/LatLon;
+}
+
+public final class geodesy/GreatCirclePath$Heading : geodesy/GreatCirclePath {
+	public fun <init> (Lgeodesy/LatLon;D)V
+	public final fun component1 ()Lgeodesy/LatLon;
+	public final fun component2 ()D
+	public final fun copy (Lgeodesy/LatLon;D)Lgeodesy/GreatCirclePath$Heading;
+	public static synthetic fun copy$default (Lgeodesy/GreatCirclePath$Heading;Lgeodesy/LatLon;DILjava/lang/Object;)Lgeodesy/GreatCirclePath$Heading;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBearing ()D
+	public fun getStart ()Lgeodesy/LatLon;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/GreatCirclePath$Segment : geodesy/GreatCirclePath {
+	public fun <init> (Lgeodesy/LatLon;Lgeodesy/LatLon;)V
+	public final fun component1 ()Lgeodesy/LatLon;
+	public final fun component2 ()Lgeodesy/LatLon;
+	public final fun copy (Lgeodesy/LatLon;Lgeodesy/LatLon;)Lgeodesy/GreatCirclePath$Segment;
+	public static synthetic fun copy$default (Lgeodesy/GreatCirclePath$Segment;Lgeodesy/LatLon;Lgeodesy/LatLon;ILjava/lang/Object;)Lgeodesy/GreatCirclePath$Segment;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnd ()Lgeodesy/LatLon;
+	public fun getStart ()Lgeodesy/LatLon;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/LatLon {
+	public static final field Companion Lgeodesy/LatLon$Companion;
+	public fun <init> (DD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun format ()Ljava/lang/String;
+	public final fun format (Lgeodesy/DmsFormat;)Ljava/lang/String;
+	public final fun format (Lgeodesy/DmsFormat;I)Ljava/lang/String;
+	public final fun format (Lgeodesy/DmsFormat;ILjava/lang/String;)Ljava/lang/String;
+	public static synthetic fun format$default (Lgeodesy/LatLon;Lgeodesy/DmsFormat;ILjava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun formatNumeric ()Ljava/lang/String;
+	public final fun formatNumeric (I)Ljava/lang/String;
+	public static synthetic fun formatNumeric$default (Lgeodesy/LatLon;IILjava/lang/Object;)Ljava/lang/String;
+	public final fun getLat ()D
+	public final fun getLon ()D
+	public fun hashCode ()I
+	public final fun isCloseTo (Lgeodesy/LatLon;)Z
+	public final fun isCloseTo (Lgeodesy/LatLon;D)Z
+	public static synthetic fun isCloseTo$default (Lgeodesy/LatLon;Lgeodesy/LatLon;DILjava/lang/Object;)Z
+	public static final fun parse (Ljava/lang/String;)Lgeodesy/LatLon;
+	public static final fun parse (Ljava/lang/String;Ljava/lang/String;)Lgeodesy/LatLon;
+	public static final fun parseOrNull (Ljava/lang/String;)Lgeodesy/LatLon;
+	public static final fun parseOrNull (Ljava/lang/String;Ljava/lang/String;)Lgeodesy/LatLon;
+	public final fun toGeoJson ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/LatLon$Companion {
+	public final fun parse (Ljava/lang/String;)Lgeodesy/LatLon;
+	public final fun parse (Ljava/lang/String;Ljava/lang/String;)Lgeodesy/LatLon;
+	public final fun parseOrNull (Ljava/lang/String;)Lgeodesy/LatLon;
+	public final fun parseOrNull (Ljava/lang/String;Ljava/lang/String;)Lgeodesy/LatLon;
+}
+
+public final class geodesy/Vector3d {
+	public fun <init> (DDD)V
+	public final fun angleTo (Lgeodesy/Vector3d;)D
+	public final fun angleTo (Lgeodesy/Vector3d;Lgeodesy/Vector3d;)D
+	public static synthetic fun angleTo$default (Lgeodesy/Vector3d;Lgeodesy/Vector3d;Lgeodesy/Vector3d;ILjava/lang/Object;)D
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun copy (DDD)Lgeodesy/Vector3d;
+	public static synthetic fun copy$default (Lgeodesy/Vector3d;DDDILjava/lang/Object;)Lgeodesy/Vector3d;
+	public final fun cross (Lgeodesy/Vector3d;)Lgeodesy/Vector3d;
+	public final fun div (D)Lgeodesy/Vector3d;
+	public final fun dot (Lgeodesy/Vector3d;)D
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun format ()Ljava/lang/String;
+	public final fun format (I)Ljava/lang/String;
+	public static synthetic fun format$default (Lgeodesy/Vector3d;IILjava/lang/Object;)Ljava/lang/String;
+	public final fun getLength ()D
+	public final fun getX ()D
+	public final fun getY ()D
+	public final fun getZ ()D
+	public fun hashCode ()I
+	public final fun minus (Lgeodesy/Vector3d;)Lgeodesy/Vector3d;
+	public final fun plus (Lgeodesy/Vector3d;)Lgeodesy/Vector3d;
+	public final fun rotateAround (Lgeodesy/Vector3d;D)Lgeodesy/Vector3d;
+	public final fun times (D)Lgeodesy/Vector3d;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lgeodesy/Vector3d;
+	public final fun unit ()Lgeodesy/Vector3d;
+}
+
+public final class geodesy/Vector3dKt {
+	public static final synthetic fun times (DLgeodesy/Vector3d;)Lgeodesy/Vector3d;
+}
+
+public final class geodesy/ellipsoidal/Cartesian {
+	public fun <init> (DDD)V
+	public fun <init> (DDDLgeodesy/ellipsoidal/Datum;)V
+	public synthetic fun <init> (DDDLgeodesy/ellipsoidal/Datum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()Lgeodesy/ellipsoidal/Datum;
+	public final fun copy (DDDLgeodesy/ellipsoidal/Datum;)Lgeodesy/ellipsoidal/Cartesian;
+	public static synthetic fun copy$default (Lgeodesy/ellipsoidal/Cartesian;DDDLgeodesy/ellipsoidal/Datum;ILjava/lang/Object;)Lgeodesy/ellipsoidal/Cartesian;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun format ()Ljava/lang/String;
+	public final fun format (I)Ljava/lang/String;
+	public static synthetic fun format$default (Lgeodesy/ellipsoidal/Cartesian;IILjava/lang/Object;)Ljava/lang/String;
+	public final fun getDatum ()Lgeodesy/ellipsoidal/Datum;
+	public final fun getX ()D
+	public final fun getY ()D
+	public final fun getZ ()D
+	public fun hashCode ()I
+	public final fun toDatum (Lgeodesy/ellipsoidal/Datum;)Lgeodesy/ellipsoidal/Cartesian;
+	public final fun toGeodeticPoint ()Lgeodesy/ellipsoidal/GeodeticPoint;
+	public fun toString ()Ljava/lang/String;
+	public final fun toVector ()Lgeodesy/Vector3d;
+}
+
+public final class geodesy/ellipsoidal/Datum {
+	public static final field Companion Lgeodesy/ellipsoidal/Datum$Companion;
+	public static final field ED50 Lgeodesy/ellipsoidal/Datum;
+	public static final field ETRS89 Lgeodesy/ellipsoidal/Datum;
+	public static final field IRL_1975 Lgeodesy/ellipsoidal/Datum;
+	public static final field NAD27 Lgeodesy/ellipsoidal/Datum;
+	public static final field NAD83 Lgeodesy/ellipsoidal/Datum;
+	public static final field NTF Lgeodesy/ellipsoidal/Datum;
+	public static final field OSGB36 Lgeodesy/ellipsoidal/Datum;
+	public static final field POTSDAM Lgeodesy/ellipsoidal/Datum;
+	public static final field TOKYO_JAPAN Lgeodesy/ellipsoidal/Datum;
+	public static final field WGS72 Lgeodesy/ellipsoidal/Datum;
+	public static final field WGS84 Lgeodesy/ellipsoidal/Datum;
+	public fun <init> (Ljava/lang/String;Lgeodesy/ellipsoidal/Ellipsoid;Lgeodesy/ellipsoidal/HelmertTransform;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lgeodesy/ellipsoidal/Ellipsoid;
+	public final fun component3 ()Lgeodesy/ellipsoidal/HelmertTransform;
+	public final fun copy (Ljava/lang/String;Lgeodesy/ellipsoidal/Ellipsoid;Lgeodesy/ellipsoidal/HelmertTransform;)Lgeodesy/ellipsoidal/Datum;
+	public static synthetic fun copy$default (Lgeodesy/ellipsoidal/Datum;Ljava/lang/String;Lgeodesy/ellipsoidal/Ellipsoid;Lgeodesy/ellipsoidal/HelmertTransform;ILjava/lang/Object;)Lgeodesy/ellipsoidal/Datum;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEllipsoid ()Lgeodesy/ellipsoidal/Ellipsoid;
+	public static final fun getEntries ()Ljava/util/List;
+	public final fun getFromWgs84 ()Lgeodesy/ellipsoidal/HelmertTransform;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/ellipsoidal/Datum$Companion {
+	public final fun getEntries ()Ljava/util/List;
+}
+
+public final class geodesy/ellipsoidal/Ellipsoid {
+	public static final field AIRY_1830 Lgeodesy/ellipsoidal/Ellipsoid;
+	public static final field AIRY_MODIFIED Lgeodesy/ellipsoidal/Ellipsoid;
+	public static final field BESSEL_1841 Lgeodesy/ellipsoidal/Ellipsoid;
+	public static final field CLARKE_1866 Lgeodesy/ellipsoidal/Ellipsoid;
+	public static final field CLARKE_1880_IGN Lgeodesy/ellipsoidal/Ellipsoid;
+	public static final field Companion Lgeodesy/ellipsoidal/Ellipsoid$Companion;
+	public static final field GRS80 Lgeodesy/ellipsoidal/Ellipsoid;
+	public static final field INTL_1924 Lgeodesy/ellipsoidal/Ellipsoid;
+	public static final field WGS72 Lgeodesy/ellipsoidal/Ellipsoid;
+	public static final field WGS84 Lgeodesy/ellipsoidal/Ellipsoid;
+	public fun <init> (Ljava/lang/String;DDD)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun copy (Ljava/lang/String;DDD)Lgeodesy/ellipsoidal/Ellipsoid;
+	public static synthetic fun copy$default (Lgeodesy/ellipsoidal/Ellipsoid;Ljava/lang/String;DDDILjava/lang/Object;)Lgeodesy/ellipsoidal/Ellipsoid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getA ()D
+	public final fun getB ()D
+	public static final fun getEntries ()Ljava/util/List;
+	public final fun getF ()D
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/ellipsoidal/Ellipsoid$Companion {
+	public final fun getEntries ()Ljava/util/List;
+}
+
+public final class geodesy/ellipsoidal/Ellipsoidal {
+	public static final fun deltaTo (Lgeodesy/ellipsoidal/GeodeticPoint;Lgeodesy/ellipsoidal/GeodeticPoint;)Lgeodesy/ellipsoidal/Ned;
+	public static final fun destination (Lgeodesy/ellipsoidal/GeodeticPoint;DD)Lgeodesy/ellipsoidal/GeodesicDestination;
+	public static final fun destinationPoint (Lgeodesy/ellipsoidal/GeodeticPoint;DD)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun destinationPoint (Lgeodesy/ellipsoidal/GeodeticPoint;Lgeodesy/ellipsoidal/Ned;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun distanceTo (Lgeodesy/ellipsoidal/GeodeticPoint;Lgeodesy/ellipsoidal/GeodeticPoint;)Ljava/lang/Double;
+	public static final fun finalBearingOn (Lgeodesy/ellipsoidal/GeodeticPoint;DD)Ljava/lang/Double;
+	public static final fun finalBearingTo (Lgeodesy/ellipsoidal/GeodeticPoint;Lgeodesy/ellipsoidal/GeodeticPoint;)Ljava/lang/Double;
+	public static final fun geodesicTo (Lgeodesy/ellipsoidal/GeodeticPoint;Lgeodesy/ellipsoidal/GeodeticPoint;)Lgeodesy/ellipsoidal/Geodesic;
+	public static final fun initialBearingTo (Lgeodesy/ellipsoidal/GeodeticPoint;Lgeodesy/ellipsoidal/GeodeticPoint;)Ljava/lang/Double;
+	public static final fun intermediatePointTo (Lgeodesy/ellipsoidal/GeodeticPoint;Lgeodesy/ellipsoidal/GeodeticPoint;D)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun toGeodeticPoint (Lgeodesy/LatLon;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun toGeodeticPoint (Lgeodesy/LatLon;D)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun toGeodeticPoint (Lgeodesy/LatLon;DLgeodesy/ellipsoidal/Datum;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static synthetic fun toGeodeticPoint$default (Lgeodesy/LatLon;DLgeodesy/ellipsoidal/Datum;ILjava/lang/Object;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun toNvector (Lgeodesy/ellipsoidal/Cartesian;)Lgeodesy/ellipsoidal/Nvector;
+	public static final fun toNvector (Lgeodesy/ellipsoidal/GeodeticPoint;)Lgeodesy/ellipsoidal/Nvector;
+}
+
+public abstract interface class geodesy/ellipsoidal/EllipsoidalPoint {
+	public fun format (Lgeodesy/DmsFormat;ILjava/lang/Integer;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun format$default (Lgeodesy/ellipsoidal/EllipsoidalPoint;Lgeodesy/DmsFormat;ILjava/lang/Integer;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public fun formatNumeric (ILjava/lang/Integer;)Ljava/lang/String;
+	public static synthetic fun formatNumeric$default (Lgeodesy/ellipsoidal/EllipsoidalPoint;ILjava/lang/Integer;ILjava/lang/Object;)Ljava/lang/String;
+	public abstract fun getEllipsoid ()Lgeodesy/ellipsoidal/Ellipsoid;
+	public abstract fun getHeight ()D
+	public abstract fun getLat ()D
+	public abstract fun getLon ()D
+}
+
+public final class geodesy/ellipsoidal/EllipsoidalPoint$DefaultImpls {
+	public static fun format (Lgeodesy/ellipsoidal/EllipsoidalPoint;Lgeodesy/DmsFormat;ILjava/lang/Integer;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun format$default (Lgeodesy/ellipsoidal/EllipsoidalPoint;Lgeodesy/DmsFormat;ILjava/lang/Integer;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public static fun formatNumeric (Lgeodesy/ellipsoidal/EllipsoidalPoint;ILjava/lang/Integer;)Ljava/lang/String;
+	public static synthetic fun formatNumeric$default (Lgeodesy/ellipsoidal/EllipsoidalPoint;ILjava/lang/Integer;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class geodesy/ellipsoidal/EllipsoidalPoints {
+	public static fun format (Lgeodesy/ellipsoidal/EllipsoidalPoint;)Ljava/lang/String;
+	public static fun format (Lgeodesy/ellipsoidal/EllipsoidalPoint;Lgeodesy/DmsFormat;)Ljava/lang/String;
+	public static fun format (Lgeodesy/ellipsoidal/EllipsoidalPoint;Lgeodesy/DmsFormat;I)Ljava/lang/String;
+	public static fun format (Lgeodesy/ellipsoidal/EllipsoidalPoint;Lgeodesy/DmsFormat;ILjava/lang/Integer;)Ljava/lang/String;
+	public static fun formatNumeric (Lgeodesy/ellipsoidal/EllipsoidalPoint;)Ljava/lang/String;
+	public static fun formatNumeric (Lgeodesy/ellipsoidal/EllipsoidalPoint;I)Ljava/lang/String;
+}
+
+public final class geodesy/ellipsoidal/FrameCartesian {
+	public fun <init> (DDD)V
+	public fun <init> (DDDLgeodesy/ellipsoidal/ReferenceFrame;)V
+	public fun <init> (DDDLgeodesy/ellipsoidal/ReferenceFrame;D)V
+	public synthetic fun <init> (DDDLgeodesy/ellipsoidal/ReferenceFrame;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()Lgeodesy/ellipsoidal/ReferenceFrame;
+	public final fun component5 ()D
+	public final fun copy (DDDLgeodesy/ellipsoidal/ReferenceFrame;D)Lgeodesy/ellipsoidal/FrameCartesian;
+	public static synthetic fun copy$default (Lgeodesy/ellipsoidal/FrameCartesian;DDDLgeodesy/ellipsoidal/ReferenceFrame;DILjava/lang/Object;)Lgeodesy/ellipsoidal/FrameCartesian;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun format ()Ljava/lang/String;
+	public final fun format (I)Ljava/lang/String;
+	public static synthetic fun format$default (Lgeodesy/ellipsoidal/FrameCartesian;IILjava/lang/Object;)Ljava/lang/String;
+	public final fun getEpoch ()D
+	public final fun getFrame ()Lgeodesy/ellipsoidal/ReferenceFrame;
+	public final fun getX ()D
+	public final fun getY ()D
+	public final fun getZ ()D
+	public fun hashCode ()I
+	public final fun toFrame (Lgeodesy/ellipsoidal/ReferenceFrame;)Lgeodesy/ellipsoidal/FrameCartesian;
+	public final fun toFramePoint ()Lgeodesy/ellipsoidal/FramePoint;
+	public fun toString ()Ljava/lang/String;
+	public final fun toVector ()Lgeodesy/Vector3d;
+}
+
+public final class geodesy/ellipsoidal/FramePoint : geodesy/ellipsoidal/EllipsoidalPoint {
+	public static final field Companion Lgeodesy/ellipsoidal/FramePoint$Companion;
+	public fun <init> (DD)V
+	public fun <init> (DDD)V
+	public fun <init> (DDDLgeodesy/ellipsoidal/ReferenceFrame;)V
+	public fun <init> (DDDLgeodesy/ellipsoidal/ReferenceFrame;D)V
+	public synthetic fun <init> (DDDLgeodesy/ellipsoidal/ReferenceFrame;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun format (Lgeodesy/DmsFormat;ILjava/lang/Integer;Ljava/lang/String;)Ljava/lang/String;
+	public fun formatNumeric (ILjava/lang/Integer;)Ljava/lang/String;
+	public final fun formatWithFrame ()Ljava/lang/String;
+	public final fun formatWithFrame (Lgeodesy/DmsFormat;)Ljava/lang/String;
+	public final fun formatWithFrame (Lgeodesy/DmsFormat;I)Ljava/lang/String;
+	public final fun formatWithFrame (Lgeodesy/DmsFormat;ILjava/lang/Integer;)Ljava/lang/String;
+	public final fun formatWithFrame (Lgeodesy/DmsFormat;ILjava/lang/Integer;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun formatWithFrame$default (Lgeodesy/ellipsoidal/FramePoint;Lgeodesy/DmsFormat;ILjava/lang/Integer;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public fun getEllipsoid ()Lgeodesy/ellipsoidal/Ellipsoid;
+	public final fun getEpoch ()D
+	public final fun getFrame ()Lgeodesy/ellipsoidal/ReferenceFrame;
+	public fun getHeight ()D
+	public fun getLat ()D
+	public fun getLon ()D
+	public fun hashCode ()I
+	public static final fun parse (Ljava/lang/String;)Lgeodesy/ellipsoidal/FramePoint;
+	public static final fun parse (Ljava/lang/String;D)Lgeodesy/ellipsoidal/FramePoint;
+	public static final fun parse (Ljava/lang/String;DLgeodesy/ellipsoidal/ReferenceFrame;)Lgeodesy/ellipsoidal/FramePoint;
+	public static final fun parse (Ljava/lang/String;DLgeodesy/ellipsoidal/ReferenceFrame;D)Lgeodesy/ellipsoidal/FramePoint;
+	public static final fun parseOrNull (Ljava/lang/String;)Lgeodesy/ellipsoidal/FramePoint;
+	public static final fun parseOrNull (Ljava/lang/String;D)Lgeodesy/ellipsoidal/FramePoint;
+	public static final fun parseOrNull (Ljava/lang/String;DLgeodesy/ellipsoidal/ReferenceFrame;)Lgeodesy/ellipsoidal/FramePoint;
+	public static final fun parseOrNull (Ljava/lang/String;DLgeodesy/ellipsoidal/ReferenceFrame;D)Lgeodesy/ellipsoidal/FramePoint;
+	public final fun toCartesian ()Lgeodesy/ellipsoidal/FrameCartesian;
+	public final fun toFrame (Lgeodesy/ellipsoidal/ReferenceFrame;)Lgeodesy/ellipsoidal/FramePoint;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/ellipsoidal/FramePoint$Companion {
+	public final fun parse (Ljava/lang/String;)Lgeodesy/ellipsoidal/FramePoint;
+	public final fun parse (Ljava/lang/String;D)Lgeodesy/ellipsoidal/FramePoint;
+	public final fun parse (Ljava/lang/String;DLgeodesy/ellipsoidal/ReferenceFrame;)Lgeodesy/ellipsoidal/FramePoint;
+	public final fun parse (Ljava/lang/String;DLgeodesy/ellipsoidal/ReferenceFrame;D)Lgeodesy/ellipsoidal/FramePoint;
+	public static synthetic fun parse$default (Lgeodesy/ellipsoidal/FramePoint$Companion;Ljava/lang/String;DLgeodesy/ellipsoidal/ReferenceFrame;DILjava/lang/Object;)Lgeodesy/ellipsoidal/FramePoint;
+	public final fun parseOrNull (Ljava/lang/String;)Lgeodesy/ellipsoidal/FramePoint;
+	public final fun parseOrNull (Ljava/lang/String;D)Lgeodesy/ellipsoidal/FramePoint;
+	public final fun parseOrNull (Ljava/lang/String;DLgeodesy/ellipsoidal/ReferenceFrame;)Lgeodesy/ellipsoidal/FramePoint;
+	public final fun parseOrNull (Ljava/lang/String;DLgeodesy/ellipsoidal/ReferenceFrame;D)Lgeodesy/ellipsoidal/FramePoint;
+	public static synthetic fun parseOrNull$default (Lgeodesy/ellipsoidal/FramePoint$Companion;Ljava/lang/String;DLgeodesy/ellipsoidal/ReferenceFrame;DILjava/lang/Object;)Lgeodesy/ellipsoidal/FramePoint;
+}
+
+public final class geodesy/ellipsoidal/Geodesic {
+	public fun <init> (DLjava/lang/Double;Ljava/lang/Double;)V
+	public final fun component1 ()D
+	public final fun component2 ()Ljava/lang/Double;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun copy (DLjava/lang/Double;Ljava/lang/Double;)Lgeodesy/ellipsoidal/Geodesic;
+	public static synthetic fun copy$default (Lgeodesy/ellipsoidal/Geodesic;DLjava/lang/Double;Ljava/lang/Double;ILjava/lang/Object;)Lgeodesy/ellipsoidal/Geodesic;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDistance ()D
+	public final fun getFinalBearing ()Ljava/lang/Double;
+	public final fun getInitialBearing ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/ellipsoidal/GeodesicDestination {
+	public fun <init> (Lgeodesy/ellipsoidal/GeodeticPoint;Ljava/lang/Double;)V
+	public final fun component1 ()Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun component2 ()Ljava/lang/Double;
+	public final fun copy (Lgeodesy/ellipsoidal/GeodeticPoint;Ljava/lang/Double;)Lgeodesy/ellipsoidal/GeodesicDestination;
+	public static synthetic fun copy$default (Lgeodesy/ellipsoidal/GeodesicDestination;Lgeodesy/ellipsoidal/GeodeticPoint;Ljava/lang/Double;ILjava/lang/Object;)Lgeodesy/ellipsoidal/GeodesicDestination;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFinalBearing ()Ljava/lang/Double;
+	public final fun getPoint ()Lgeodesy/ellipsoidal/GeodeticPoint;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/ellipsoidal/GeodeticPoint : geodesy/ellipsoidal/EllipsoidalPoint {
+	public static final field Companion Lgeodesy/ellipsoidal/GeodeticPoint$Companion;
+	public fun <init> (DD)V
+	public fun <init> (DDD)V
+	public fun <init> (DDDLgeodesy/ellipsoidal/Datum;)V
+	public synthetic fun <init> (DDDLgeodesy/ellipsoidal/Datum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()Lgeodesy/ellipsoidal/Datum;
+	public final fun copy ()Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun copy (D)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun copy (DD)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun copy (DDD)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun copy (DDDLgeodesy/ellipsoidal/Datum;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static synthetic fun copy$default (Lgeodesy/ellipsoidal/GeodeticPoint;DDDLgeodesy/ellipsoidal/Datum;ILjava/lang/Object;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun format (Lgeodesy/DmsFormat;ILjava/lang/Integer;Ljava/lang/String;)Ljava/lang/String;
+	public fun formatNumeric (ILjava/lang/Integer;)Ljava/lang/String;
+	public final fun getDatum ()Lgeodesy/ellipsoidal/Datum;
+	public fun getEllipsoid ()Lgeodesy/ellipsoidal/Ellipsoid;
+	public fun getHeight ()D
+	public fun getLat ()D
+	public fun getLon ()D
+	public fun hashCode ()I
+	public final fun isCloseTo (Lgeodesy/ellipsoidal/GeodeticPoint;)Z
+	public final fun isCloseTo (Lgeodesy/ellipsoidal/GeodeticPoint;D)Z
+	public final fun isCloseTo (Lgeodesy/ellipsoidal/GeodeticPoint;DD)Z
+	public static synthetic fun isCloseTo$default (Lgeodesy/ellipsoidal/GeodeticPoint;Lgeodesy/ellipsoidal/GeodeticPoint;DDILjava/lang/Object;)Z
+	public static final fun parse (Ljava/lang/String;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun parse (Ljava/lang/String;D)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun parse (Ljava/lang/String;DLgeodesy/ellipsoidal/Datum;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun parse (Ljava/lang/String;Ljava/lang/String;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun parse (Ljava/lang/String;Ljava/lang/String;D)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun parse (Ljava/lang/String;Ljava/lang/String;DLgeodesy/ellipsoidal/Datum;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun parseOrNull (Ljava/lang/String;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun parseOrNull (Ljava/lang/String;D)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static final fun parseOrNull (Ljava/lang/String;DLgeodesy/ellipsoidal/Datum;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun toCartesian ()Lgeodesy/ellipsoidal/Cartesian;
+	public final fun toDatum (Lgeodesy/ellipsoidal/Datum;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun toLatLon ()Lgeodesy/LatLon;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/ellipsoidal/GeodeticPoint$Companion {
+	public final fun parse (Ljava/lang/String;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun parse (Ljava/lang/String;D)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun parse (Ljava/lang/String;DLgeodesy/ellipsoidal/Datum;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun parse (Ljava/lang/String;Ljava/lang/String;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun parse (Ljava/lang/String;Ljava/lang/String;D)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun parse (Ljava/lang/String;Ljava/lang/String;DLgeodesy/ellipsoidal/Datum;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static synthetic fun parse$default (Lgeodesy/ellipsoidal/GeodeticPoint$Companion;Ljava/lang/String;DLgeodesy/ellipsoidal/Datum;ILjava/lang/Object;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static synthetic fun parse$default (Lgeodesy/ellipsoidal/GeodeticPoint$Companion;Ljava/lang/String;Ljava/lang/String;DLgeodesy/ellipsoidal/Datum;ILjava/lang/Object;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun parseOrNull (Ljava/lang/String;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun parseOrNull (Ljava/lang/String;D)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun parseOrNull (Ljava/lang/String;DLgeodesy/ellipsoidal/Datum;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static synthetic fun parseOrNull$default (Lgeodesy/ellipsoidal/GeodeticPoint$Companion;Ljava/lang/String;DLgeodesy/ellipsoidal/Datum;ILjava/lang/Object;)Lgeodesy/ellipsoidal/GeodeticPoint;
+}
+
+public final class geodesy/ellipsoidal/HelmertTransform {
+	public fun <init> (DDD)V
+	public fun <init> (DDDD)V
+	public fun <init> (DDDDD)V
+	public fun <init> (DDDDDD)V
+	public fun <init> (DDDDDDD)V
+	public synthetic fun <init> (DDDDDDDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun component7 ()D
+	public final fun copy (DDDDDDD)Lgeodesy/ellipsoidal/HelmertTransform;
+	public static synthetic fun copy$default (Lgeodesy/ellipsoidal/HelmertTransform;DDDDDDDILjava/lang/Object;)Lgeodesy/ellipsoidal/HelmertTransform;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRx ()D
+	public final fun getRy ()D
+	public final fun getRz ()D
+	public final fun getS ()D
+	public final fun getTx ()D
+	public final fun getTy ()D
+	public final fun getTz ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/ellipsoidal/Ned {
+	public static final field Companion Lgeodesy/ellipsoidal/Ned$Companion;
+	public fun <init> (DDD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun copy (DDD)Lgeodesy/ellipsoidal/Ned;
+	public static synthetic fun copy$default (Lgeodesy/ellipsoidal/Ned;DDDILjava/lang/Object;)Lgeodesy/ellipsoidal/Ned;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun format ()Ljava/lang/String;
+	public final fun format (I)Ljava/lang/String;
+	public static synthetic fun format$default (Lgeodesy/ellipsoidal/Ned;IILjava/lang/Object;)Ljava/lang/String;
+	public static final fun fromDistanceBearingElevation (DDD)Lgeodesy/ellipsoidal/Ned;
+	public final fun getBearing ()D
+	public final fun getDown ()D
+	public final fun getEast ()D
+	public final fun getElevation ()D
+	public final fun getLength ()D
+	public final fun getNorth ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/ellipsoidal/Ned$Companion {
+	public final fun fromDistanceBearingElevation (DDD)Lgeodesy/ellipsoidal/Ned;
+}
+
+public final class geodesy/ellipsoidal/Nvector {
+	public fun <init> (DDD)V
+	public fun <init> (DDDD)V
+	public fun <init> (DDDDLgeodesy/ellipsoidal/Datum;)V
+	public synthetic fun <init> (DDDDLgeodesy/ellipsoidal/Datum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lgeodesy/Vector3d;)V
+	public fun <init> (Lgeodesy/Vector3d;D)V
+	public fun <init> (Lgeodesy/Vector3d;DLgeodesy/ellipsoidal/Datum;)V
+	public synthetic fun <init> (Lgeodesy/Vector3d;DLgeodesy/ellipsoidal/Datum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun format ()Ljava/lang/String;
+	public final fun format (I)Ljava/lang/String;
+	public final fun format (ILjava/lang/Integer;)Ljava/lang/String;
+	public static synthetic fun format$default (Lgeodesy/ellipsoidal/Nvector;ILjava/lang/Integer;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun getDatum ()Lgeodesy/ellipsoidal/Datum;
+	public final fun getHeight ()D
+	public final fun getVector ()Lgeodesy/Vector3d;
+	public fun hashCode ()I
+	public final fun toCartesian ()Lgeodesy/ellipsoidal/Cartesian;
+	public final fun toGeodeticPoint ()Lgeodesy/ellipsoidal/GeodeticPoint;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/ellipsoidal/ReferenceFrame : java/lang/Enum {
+	public static final field ETRF2000 Lgeodesy/ellipsoidal/ReferenceFrame;
+	public static final field GDA94 Lgeodesy/ellipsoidal/ReferenceFrame;
+	public static final field ITRF2000 Lgeodesy/ellipsoidal/ReferenceFrame;
+	public static final field ITRF2005 Lgeodesy/ellipsoidal/ReferenceFrame;
+	public static final field ITRF2008 Lgeodesy/ellipsoidal/ReferenceFrame;
+	public static final field ITRF2014 Lgeodesy/ellipsoidal/ReferenceFrame;
+	public static final field ITRF91 Lgeodesy/ellipsoidal/ReferenceFrame;
+	public static final field ITRF93 Lgeodesy/ellipsoidal/ReferenceFrame;
+	public static final field NAD83 Lgeodesy/ellipsoidal/ReferenceFrame;
+	public static final field WGS84_G1150 Lgeodesy/ellipsoidal/ReferenceFrame;
+	public static final field WGS84_G1674 Lgeodesy/ellipsoidal/ReferenceFrame;
+	public static final field WGS84_G1762 Lgeodesy/ellipsoidal/ReferenceFrame;
+	public final fun getEllipsoid ()Lgeodesy/ellipsoidal/Ellipsoid;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getEpoch ()D
+	public final fun getLabel ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lgeodesy/ellipsoidal/ReferenceFrame;
+	public static fun values ()[Lgeodesy/ellipsoidal/ReferenceFrame;
+}
+
+public final class geodesy/grid/Grid {
+	public static final fun toOsGridRef (Lgeodesy/ellipsoidal/GeodeticPoint;)Lgeodesy/grid/OsGridRef;
+	public static final fun toUtm (Lgeodesy/ellipsoidal/GeodeticPoint;)Lgeodesy/grid/Utm;
+	public static final fun toUtm (Lgeodesy/ellipsoidal/GeodeticPoint;Ljava/lang/Integer;)Lgeodesy/grid/Utm;
+	public static synthetic fun toUtm$default (Lgeodesy/ellipsoidal/GeodeticPoint;Ljava/lang/Integer;ILjava/lang/Object;)Lgeodesy/grid/Utm;
+}
+
+public final class geodesy/grid/Hemisphere : java/lang/Enum {
+	public static final field NORTH Lgeodesy/grid/Hemisphere;
+	public static final field SOUTH Lgeodesy/grid/Hemisphere;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lgeodesy/grid/Hemisphere;
+	public static fun values ()[Lgeodesy/grid/Hemisphere;
+}
+
+public final class geodesy/grid/Mgrs {
+	public static final field Companion Lgeodesy/grid/Mgrs$Companion;
+	public fun <init> (ICCCII)V
+	public fun <init> (ICCCIILgeodesy/ellipsoidal/Datum;)V
+	public synthetic fun <init> (ICCCIILgeodesy/ellipsoidal/Datum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()C
+	public final fun component3 ()C
+	public final fun component4 ()C
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()Lgeodesy/ellipsoidal/Datum;
+	public final fun copy (ICCCIILgeodesy/ellipsoidal/Datum;)Lgeodesy/grid/Mgrs;
+	public static synthetic fun copy$default (Lgeodesy/grid/Mgrs;ICCCIILgeodesy/ellipsoidal/Datum;ILjava/lang/Object;)Lgeodesy/grid/Mgrs;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun format ()Ljava/lang/String;
+	public final fun format (I)Ljava/lang/String;
+	public static synthetic fun format$default (Lgeodesy/grid/Mgrs;IILjava/lang/Object;)Ljava/lang/String;
+	public final fun getBand ()C
+	public final fun getColumn ()C
+	public final fun getDatum ()Lgeodesy/ellipsoidal/Datum;
+	public final fun getEasting ()I
+	public final fun getNorthing ()I
+	public final fun getRow ()C
+	public final fun getZone ()I
+	public fun hashCode ()I
+	public static final fun parse (Ljava/lang/String;)Lgeodesy/grid/Mgrs;
+	public static final fun parse (Ljava/lang/String;Lgeodesy/ellipsoidal/Datum;)Lgeodesy/grid/Mgrs;
+	public static final fun parseOrNull (Ljava/lang/String;)Lgeodesy/grid/Mgrs;
+	public static final fun parseOrNull (Ljava/lang/String;Lgeodesy/ellipsoidal/Datum;)Lgeodesy/grid/Mgrs;
+	public fun toString ()Ljava/lang/String;
+	public final fun toUtm ()Lgeodesy/grid/Utm;
+}
+
+public final class geodesy/grid/Mgrs$Companion {
+	public final fun parse (Ljava/lang/String;)Lgeodesy/grid/Mgrs;
+	public final fun parse (Ljava/lang/String;Lgeodesy/ellipsoidal/Datum;)Lgeodesy/grid/Mgrs;
+	public static synthetic fun parse$default (Lgeodesy/grid/Mgrs$Companion;Ljava/lang/String;Lgeodesy/ellipsoidal/Datum;ILjava/lang/Object;)Lgeodesy/grid/Mgrs;
+	public final fun parseOrNull (Ljava/lang/String;)Lgeodesy/grid/Mgrs;
+	public final fun parseOrNull (Ljava/lang/String;Lgeodesy/ellipsoidal/Datum;)Lgeodesy/grid/Mgrs;
+	public static synthetic fun parseOrNull$default (Lgeodesy/grid/Mgrs$Companion;Ljava/lang/String;Lgeodesy/ellipsoidal/Datum;ILjava/lang/Object;)Lgeodesy/grid/Mgrs;
+}
+
+public final class geodesy/grid/OsGridRef {
+	public static final field Companion Lgeodesy/grid/OsGridRef$Companion;
+	public fun <init> (DD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun copy (DD)Lgeodesy/grid/OsGridRef;
+	public static synthetic fun copy$default (Lgeodesy/grid/OsGridRef;DDILjava/lang/Object;)Lgeodesy/grid/OsGridRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun format ()Ljava/lang/String;
+	public final fun format (I)Ljava/lang/String;
+	public static synthetic fun format$default (Lgeodesy/grid/OsGridRef;IILjava/lang/Object;)Ljava/lang/String;
+	public final fun formatNumeric ()Ljava/lang/String;
+	public final fun getEasting ()D
+	public final fun getNorthing ()D
+	public fun hashCode ()I
+	public static final fun parse (Ljava/lang/String;)Lgeodesy/grid/OsGridRef;
+	public static final fun parseOrNull (Ljava/lang/String;)Lgeodesy/grid/OsGridRef;
+	public final fun toGeodeticPoint ()Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun toGeodeticPoint (Lgeodesy/ellipsoidal/Datum;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public static synthetic fun toGeodeticPoint$default (Lgeodesy/grid/OsGridRef;Lgeodesy/ellipsoidal/Datum;ILjava/lang/Object;)Lgeodesy/ellipsoidal/GeodeticPoint;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/grid/OsGridRef$Companion {
+	public final fun parse (Ljava/lang/String;)Lgeodesy/grid/OsGridRef;
+	public final fun parseOrNull (Ljava/lang/String;)Lgeodesy/grid/OsGridRef;
+}
+
+public final class geodesy/grid/Utm {
+	public static final field Companion Lgeodesy/grid/Utm$Companion;
+	public fun <init> (ILgeodesy/grid/Hemisphere;DD)V
+	public fun <init> (ILgeodesy/grid/Hemisphere;DDLgeodesy/ellipsoidal/Datum;)V
+	public synthetic fun <init> (ILgeodesy/grid/Hemisphere;DDLgeodesy/ellipsoidal/Datum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun format ()Ljava/lang/String;
+	public final fun format (I)Ljava/lang/String;
+	public static synthetic fun format$default (Lgeodesy/grid/Utm;IILjava/lang/Object;)Ljava/lang/String;
+	public final fun getConvergence ()D
+	public final fun getDatum ()Lgeodesy/ellipsoidal/Datum;
+	public final fun getEasting ()D
+	public final fun getHemisphere ()Lgeodesy/grid/Hemisphere;
+	public final fun getNorthing ()D
+	public final fun getScale ()D
+	public final fun getZone ()I
+	public fun hashCode ()I
+	public static final fun parse (Ljava/lang/String;)Lgeodesy/grid/Utm;
+	public static final fun parse (Ljava/lang/String;Lgeodesy/ellipsoidal/Datum;)Lgeodesy/grid/Utm;
+	public static final fun parseOrNull (Ljava/lang/String;)Lgeodesy/grid/Utm;
+	public static final fun parseOrNull (Ljava/lang/String;Lgeodesy/ellipsoidal/Datum;)Lgeodesy/grid/Utm;
+	public final fun toGeodeticPoint ()Lgeodesy/ellipsoidal/GeodeticPoint;
+	public final fun toMgrs ()Lgeodesy/grid/Mgrs;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/grid/Utm$Companion {
+	public final fun parse (Ljava/lang/String;)Lgeodesy/grid/Utm;
+	public final fun parse (Ljava/lang/String;Lgeodesy/ellipsoidal/Datum;)Lgeodesy/grid/Utm;
+	public static synthetic fun parse$default (Lgeodesy/grid/Utm$Companion;Ljava/lang/String;Lgeodesy/ellipsoidal/Datum;ILjava/lang/Object;)Lgeodesy/grid/Utm;
+	public final fun parseOrNull (Ljava/lang/String;)Lgeodesy/grid/Utm;
+	public final fun parseOrNull (Ljava/lang/String;Lgeodesy/ellipsoidal/Datum;)Lgeodesy/grid/Utm;
+	public static synthetic fun parseOrNull$default (Lgeodesy/grid/Utm$Companion;Ljava/lang/String;Lgeodesy/ellipsoidal/Datum;ILjava/lang/Object;)Lgeodesy/grid/Utm;
+}
+
+public final class geodesy/nvector/NvectorSpherical {
+	public static final fun alongTrackDistanceTo (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath;)D
+	public static final fun alongTrackDistanceTo (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath;D)D
+	public static synthetic fun alongTrackDistanceTo$default (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath;DILjava/lang/Object;)D
+	public static final fun areaOf (Ljava/util/List;)D
+	public static final fun areaOf (Ljava/util/List;D)D
+	public static synthetic fun areaOf$default (Ljava/util/List;DILjava/lang/Object;)D
+	public static final fun centreOf (Ljava/util/List;)Lgeodesy/LatLon;
+	public static final fun crossTrackDistanceTo (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath;)D
+	public static final fun crossTrackDistanceTo (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath;D)D
+	public static synthetic fun crossTrackDistanceTo$default (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath;DILjava/lang/Object;)D
+	public static final fun destinationPoint (Lgeodesy/LatLon;DD)Lgeodesy/LatLon;
+	public static final fun destinationPoint (Lgeodesy/LatLon;DDD)Lgeodesy/LatLon;
+	public static synthetic fun destinationPoint$default (Lgeodesy/LatLon;DDDILjava/lang/Object;)Lgeodesy/LatLon;
+	public static final fun distanceTo (Lgeodesy/LatLon;Lgeodesy/LatLon;)D
+	public static final fun distanceTo (Lgeodesy/LatLon;Lgeodesy/LatLon;D)D
+	public static synthetic fun distanceTo$default (Lgeodesy/LatLon;Lgeodesy/LatLon;DILjava/lang/Object;)D
+	public static final fun finalBearingTo (Lgeodesy/LatLon;Lgeodesy/LatLon;)Ljava/lang/Double;
+	public static final fun greatCircle (Lgeodesy/LatLon;D)Lgeodesy/Vector3d;
+	public static final fun greatCircle (Lgeodesy/Vector3d;D)Lgeodesy/Vector3d;
+	public static final fun initialBearingTo (Lgeodesy/LatLon;Lgeodesy/LatLon;)Ljava/lang/Double;
+	public static final fun intermediatePointOnChordTo (Lgeodesy/LatLon;Lgeodesy/LatLon;D)Lgeodesy/LatLon;
+	public static final fun intermediatePointTo (Lgeodesy/LatLon;Lgeodesy/LatLon;D)Lgeodesy/LatLon;
+	public static final fun intersection (Lgeodesy/GreatCirclePath;Lgeodesy/GreatCirclePath;)Lgeodesy/LatLon;
+	public static final fun isEnclosedBy (Lgeodesy/LatLon;Ljava/util/List;)Z
+	public static final fun isWithinExtentOf (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath$Segment;)Z
+	public static final fun meanOf (Ljava/util/Collection;)Lgeodesy/LatLon;
+	public static final fun midpointTo (Lgeodesy/LatLon;Lgeodesy/LatLon;)Lgeodesy/LatLon;
+	public static final fun nearestPointOn (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath$Segment;)Lgeodesy/LatLon;
+	public static final fun segmentIntersection (Lgeodesy/GreatCirclePath$Segment;Lgeodesy/GreatCirclePath$Segment;)Lgeodesy/LatLon;
+	public static final fun toLatLon (Lgeodesy/Vector3d;)Lgeodesy/LatLon;
+	public static final fun toNvector (Lgeodesy/LatLon;)Lgeodesy/Vector3d;
+	public static final fun triangulate (Lgeodesy/GreatCirclePath$Heading;Lgeodesy/GreatCirclePath$Heading;)Lgeodesy/LatLon;
+	public static final fun trilaterate (Lgeodesy/nvector/Range;Lgeodesy/nvector/Range;Lgeodesy/nvector/Range;)Lgeodesy/LatLon;
+	public static final fun trilaterate (Lgeodesy/nvector/Range;Lgeodesy/nvector/Range;Lgeodesy/nvector/Range;D)Lgeodesy/LatLon;
+	public static synthetic fun trilaterate$default (Lgeodesy/nvector/Range;Lgeodesy/nvector/Range;Lgeodesy/nvector/Range;DILjava/lang/Object;)Lgeodesy/LatLon;
+}
+
+public final class geodesy/nvector/Range {
+	public fun <init> (Lgeodesy/LatLon;D)V
+	public final fun component1 ()Lgeodesy/LatLon;
+	public final fun component2 ()D
+	public final fun copy (Lgeodesy/LatLon;D)Lgeodesy/nvector/Range;
+	public static synthetic fun copy$default (Lgeodesy/nvector/Range;Lgeodesy/LatLon;DILjava/lang/Object;)Lgeodesy/nvector/Range;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDistance ()D
+	public final fun getPoint ()Lgeodesy/LatLon;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/spherical/ParallelCrossings {
+	public fun <init> (DD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun copy (DD)Lgeodesy/spherical/ParallelCrossings;
+	public static synthetic fun copy$default (Lgeodesy/spherical/ParallelCrossings;DDILjava/lang/Object;)Lgeodesy/spherical/ParallelCrossings;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLon1 ()D
+	public final fun getLon2 ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class geodesy/spherical/Spherical {
+	public static final fun alongTrackDistanceTo (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath;)D
+	public static final fun alongTrackDistanceTo (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath;D)D
+	public static synthetic fun alongTrackDistanceTo$default (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath;DILjava/lang/Object;)D
+	public static final fun areaOf (Ljava/util/List;)D
+	public static final fun areaOf (Ljava/util/List;D)D
+	public static synthetic fun areaOf$default (Ljava/util/List;DILjava/lang/Object;)D
+	public static final fun crossTrackDistanceTo (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath;)D
+	public static final fun crossTrackDistanceTo (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath;D)D
+	public static synthetic fun crossTrackDistanceTo$default (Lgeodesy/LatLon;Lgeodesy/GreatCirclePath;DILjava/lang/Object;)D
+	public static final fun crossingParallels (Lgeodesy/GreatCirclePath$Segment;D)Lgeodesy/spherical/ParallelCrossings;
+	public static final fun destinationPoint (Lgeodesy/LatLon;DD)Lgeodesy/LatLon;
+	public static final fun destinationPoint (Lgeodesy/LatLon;DDD)Lgeodesy/LatLon;
+	public static synthetic fun destinationPoint$default (Lgeodesy/LatLon;DDDILjava/lang/Object;)Lgeodesy/LatLon;
+	public static final fun distanceTo (Lgeodesy/LatLon;Lgeodesy/LatLon;)D
+	public static final fun distanceTo (Lgeodesy/LatLon;Lgeodesy/LatLon;D)D
+	public static synthetic fun distanceTo$default (Lgeodesy/LatLon;Lgeodesy/LatLon;DILjava/lang/Object;)D
+	public static final fun finalBearingTo (Lgeodesy/LatLon;Lgeodesy/LatLon;)Ljava/lang/Double;
+	public static final fun initialBearingTo (Lgeodesy/LatLon;Lgeodesy/LatLon;)Ljava/lang/Double;
+	public static final fun intermediatePointTo (Lgeodesy/LatLon;Lgeodesy/LatLon;D)Lgeodesy/LatLon;
+	public static final fun intersection (Lgeodesy/GreatCirclePath;Lgeodesy/GreatCirclePath;)Lgeodesy/LatLon;
+	public static final fun maxLatitude (Lgeodesy/LatLon;D)D
+	public static final fun midpointTo (Lgeodesy/LatLon;Lgeodesy/LatLon;)Lgeodesy/LatLon;
+	public static final fun rhumbBearingTo (Lgeodesy/LatLon;Lgeodesy/LatLon;)Ljava/lang/Double;
+	public static final fun rhumbDestinationPoint (Lgeodesy/LatLon;DD)Lgeodesy/LatLon;
+	public static final fun rhumbDestinationPoint (Lgeodesy/LatLon;DDD)Lgeodesy/LatLon;
+	public static synthetic fun rhumbDestinationPoint$default (Lgeodesy/LatLon;DDDILjava/lang/Object;)Lgeodesy/LatLon;
+	public static final fun rhumbDistanceTo (Lgeodesy/LatLon;Lgeodesy/LatLon;)D
+	public static final fun rhumbDistanceTo (Lgeodesy/LatLon;Lgeodesy/LatLon;D)D
+	public static synthetic fun rhumbDistanceTo$default (Lgeodesy/LatLon;Lgeodesy/LatLon;DILjava/lang/Object;)D
+	public static final fun rhumbMidpointTo (Lgeodesy/LatLon;Lgeodesy/LatLon;)Lgeodesy/LatLon;
+}
+

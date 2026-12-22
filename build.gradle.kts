@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
@@ -17,6 +18,9 @@ kotlin {
         jvmTarget = JvmTarget.JVM_17
         allWarningsAsErrors = true
     }
+    // The public API is recorded in api/, and `check` fails if it differs.
+    @OptIn(ExperimentalAbiValidation::class)
+    abiValidation()
 }
 
 java {

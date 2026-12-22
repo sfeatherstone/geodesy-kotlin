@@ -165,6 +165,7 @@ examples.
 
 ```
 ./gradlew build                # compile, lint and test
+./gradlew updateKotlinAbi      # record the public API in api/, after changing it on purpose
 ./gradlew koverHtmlReport      # test coverage
 ./gradlew verifyReference      # check that recorded results still match the JavaScript library
 ./gradlew generateReference    # record them again
@@ -172,6 +173,8 @@ examples.
 
 The last two need Node, and a copy of the JavaScript library at `../geodesy` or `-PgeodesyJs=<path>`.
 The [tests ported from the JavaScript library](docs/test-mapping.md) are listed with the reasons for any left out.
+
+`build` fails if the public API differs from the one recorded in `api/`, so that it is never changed by accident.
 
 ## Licence
 
