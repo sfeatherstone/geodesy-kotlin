@@ -1,9 +1,13 @@
 # geodesy from Java
 
-This library is written in Kotlin and can be used from Java 17 or later. This page covers what is different in Java. See
-the [README](README.md) for what the library does and which kind of point to use.
+This library is written in Kotlin and can be used from Java 17 or later, and on Android. This page covers what is different
+in Java. See the [README](README.md) for what the library does and which kind of point to use.
 
 It needs the Kotlin standard library, which Gradle and Maven add for you. You don’t need the Kotlin compiler or plugin.
+
+The library is also for other platforms, so the part for Java has its own name, `geodesy-kotlin-jvm`. Gradle finds that by
+itself from `geodesy:geodesy-kotlin`. Maven doesn’t, so there you will need to use `geodesy-kotlin-jvm` once the library is
+published.
 
 ## Finding things
 

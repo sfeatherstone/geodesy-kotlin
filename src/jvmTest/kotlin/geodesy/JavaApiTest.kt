@@ -1,6 +1,5 @@
 package geodesy
 
-import org.junit.jupiter.api.TestFactory
 import java.io.File
 import java.lang.reflect.Method
 import java.lang.reflect.Modifier
@@ -30,7 +29,7 @@ class JavaApiTest {
     @Test
     fun `finds the classes`() = assertTrue(classes.size > 25)
 
-    @TestFactory
+    @Test
     fun checks() = cases {
         "optional parameters have overloads" {
             val missing = classes.filter { it.simpleName != "DefaultImpls" }.flatMap { type ->

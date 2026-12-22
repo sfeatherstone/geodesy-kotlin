@@ -8,9 +8,28 @@ This is a Kotlin conversion of Chris Veness’s [geodesy](https://github.com/chr
 from the original, but an API designed for Kotlin. It also fixes a number of bugs:
 see [differences from the JavaScript library](docs/differences-from-js.md).
 
-It runs on the JVM (17 or later) and Android, and depends only on the Kotlin standard library. It isn’t published to a
-repository yet. To use it from another Gradle build on the same machine, add `includeBuild("../geodesy-kotlin")` to its
-`settings.gradle.kts`, and `implementation("geodesy:geodesy-kotlin")` to its dependencies.
+It depends only on the Kotlin standard library. It isn’t published to a repository yet. To use it from another Gradle build
+on the same machine, add `includeBuild("../geodesy-kotlin")` to its `settings.gradle.kts`, and
+`implementation("geodesy:geodesy-kotlin")` to its dependencies. In a multiplatform project, that goes in the dependencies of
+`commonMain`.
+
+## Platforms
+
+This is a Kotlin Multiplatform library. Everything apart from `DmsLocale` is the same on each platform, and so are the
+results, other than differences in rounding that are far too small to matter.
+
+| Platform | Notes |
+|---|---|
+| JVM | Java 17 or later. It can be [used from Java](README-java.md) too. |
+| Android | Uses the JVM version. |
+| iOS | Devices, and simulators on Apple silicon. For use from Kotlin: see below about Swift. |
+| JavaScript | For use from Kotlin/JS: nothing is exported to JavaScript or TypeScript. |
+
+- **Locales:** `DmsLocale`, which converts numbers to and from the separators of a locale, is only for the JVM and Android.
+  Elsewhere, give the separators to `Dms.toSeparators` and `Dms.fromSeparators`.
+- **Swift:** `geodesy.spherical` and `geodesy.nvector` have functions with the same names, and Swift can’t tell which package
+  they are from. It sees both `distanceTo(point:radius:)` and `distanceTo(point:radius_:)`, for example. To call the
+  library from Swift, write Kotlin functions with distinct names for the calculations you need, and call those.
 
 ## Which import?
 
@@ -160,19 +179,27 @@ examples.
 | `a.plus(b)`, `a.cross(b)`, `a.negate()` | `a + b`, `a cross b`, `-a` |
 | `Dms.toLat(51.5)`, `Dms.toBrng(45)` | `Dms.formatLatitude(51.5)`, `Dms.formatBearing(45.0)` |
 | `Dms.separator = ''` | `separator = ""` on each call |
-| `Dms.toLocale(s)`, `Dms.fromLocale(s)` | `DmsLocale.toLocale(s)`, `DmsLocale.fromLocale(s)` |
+| `Dms.toLocale(s)`, `Dms.fromLocale(s)` | `DmsLocale.toLocale(s)`, `DmsLocale.fromLocale(s)`, for the JVM and Android |
 
 ## Development
 
 ```
-./gradlew build                # compile, lint and test
-./gradlew updateKotlinAbi      # record the public API in api/, after changing it on purpose
-./gradlew koverHtmlReport      # test coverage
-./gradlew verifyReference      # check that recorded results still match the JavaScript library
-./gradlew generateReference    # record them again
+./gradlew build                   # compile, lint and test, for every platform
+./gradlew jvmTest                 # test on the JVM
+./gradlew jsNodeTest              # test JavaScript, using Node
+./gradlew iosSimulatorArm64Test   # test on an iOS simulator
+./gradlew updateKotlinAbi         # record the public API in api/, after changing it on purpose
+./gradlew koverHtmlReport         # test coverage, on the JVM
+./gradlew verifyReference         # check that recorded results still match the JavaScript library
+./gradlew generateReference       # record them again
 ```
 
-The last two need Node, and a copy of the JavaScript library at `../geodesy` or `-PgeodesyJs=<path>`.
+Testing on iOS, which `build` does on a Mac, needs Xcode. If it fails with an error from `xcrun`, the command line tools are
+selected instead: run `sudo xcode-select -s /Applications/Xcode.app`, or set `DEVELOPER_DIR` to
+`/Applications/Xcode.app/Contents/Developer`. The first time also downloads the Kotlin/Native compiler, of about 1.6 GB.
+
+`verifyReference` and `generateReference` need Node, and a copy of the JavaScript library at `../geodesy` or
+`-PgeodesyJs=<path>`.
 The [tests ported from the JavaScript library](docs/test-mapping.md) are listed with the reasons for any left out.
 
 `build` fails if the public API differs from the one recorded in `api/`, so that it is never changed by accident.

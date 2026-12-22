@@ -18,9 +18,13 @@ values of the wrong type, which the compiler now does.
 | `utm-mgrs-tests.js` | `UtmMgrsTest` | 120 | 113 | 7 | 32 |
 | `vector3d-tests.js` | `Vector3dTest` | 28 | 17 | 11 | 5 |
 
-This table was made by comparing the names of the tests that each suite ran. As well as these, `LatLonTest`, `DefaultsTest`,
-`NumbersTest`, `DecimalTest` and `ReadmeTest` are only in Kotlin, and `src/jvmTest/kotlin/geodesy/reference` compares results with those
+This table was made by comparing the names of the tests that each suite ran. In Kotlin these are the names given to `cases`, which
+most test functions have several of, so Gradle reports fewer tests than this. As well as these, `LatLonTest`, `DefaultsTest`,
+`NumbersTest`, `DecimalTest` and `ReadmeTest` are only in Kotlin, and `src/commonTest/kotlin/geodesy/reference` compares results with those
 recorded from JavaScript. `JavaApiTest` and `src/jvmTest/java` check that the library is convenient to use from Java.
+
+Tests are in `src/commonTest`, to run on every platform, except for those that need Java: `JavaApiTest`, `DmsLocaleTest`,
+`DecimalTest`, which compares with `BigDecimal`, and `ReadmeSourceTest`, which reads files.
 
 ## Ported with different expectations
 
