@@ -33,6 +33,7 @@ here, other than for 11 and 12.
 | 21 | `Mgrs.parse()` accepts malformed text, and can misread it: `31UDQ123` gives easting 10000 and northing 30000. | Not valid. This includes easting and northing with different numbers of digits. |
 | 22 | `equals()` is false for the same point at longitudes 180° and −180°. | `isCloseTo` is true. `==` is exact, so it is false. |
 | 23 | Converting a point to the datum that it is already in moves it by up to 14 mm, as it goes via WGS84. | The same point. |
+| 24 | `centreOf()` gives the point on the opposite side of the earth for some very wide polygons, if the first vertex is more than 90° from the centre. | The centre nearer to the vertices. |
 
 ## Behaviour that is different by design
 

@@ -16,6 +16,7 @@ import geodesy.grid.Mgrs
 import geodesy.grid.OsGridRef
 import geodesy.grid.Utm
 import geodesy.grid.toUtm
+import geodesy.nvector.centreOf
 import geodesy.nvector.toNvector
 import geodesy.spherical.destinationPoint
 import geodesy.spherical.distanceTo
@@ -175,6 +176,14 @@ class KnownDivergencesTest {
             assertTrue((js - point.toVector()).length in 0.005..0.02)
             assertEquals(point, point.toDatum(point.datum))
             assertEquals(point.toGeodeticPoint(), point.toGeodeticPoint().toDatum(point.datum))
+        }
+        difference("24-centre-of-wide-polygon") {
+            val inside = values.point(1).toNvector()
+            val js = Values(output.jsonArray).run { LatLon(double(0), double(1)) }.toNvector()
+            val kotlin = centreOf(values.points(0)).toNvector()
+            assertTrue(js dot inside < 0)
+            assertTrue(kotlin dot inside > 0)
+            assertEquals(0.0, (js + kotlin).length, 1e-9)
         }
         difference("22-equals-across-antimeridian") {
             assertEquals("false", text)

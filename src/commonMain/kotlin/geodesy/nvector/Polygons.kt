@@ -77,8 +77,9 @@ public fun centreOf(polygon: List<LatLon>): LatLon {
         (a cross b).unit() * (a.angleTo(b) / 2)
     }.reduce(Vector3d::plus)
 
-    // the sum points to the centre or its antipode, depending on the direction of the vertices
-    val centre = if (sum.angleTo(vertices.first()) > PI / 2) -sum else sum
+    // the sum points to the centre or its antipode, depending on the direction of the vertices: choose the one nearer to
+    // them as a whole, as any one vertex can be more than 90° from the centre
+    val centre = if (sum dot vertices.reduce(Vector3d::plus) < 0) -sum else sum
     return centre.toLatLon()
 }
 
