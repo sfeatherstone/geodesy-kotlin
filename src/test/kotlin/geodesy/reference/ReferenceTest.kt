@@ -3,6 +3,10 @@ package geodesy.reference
 import geodesy.EARTH_RADIUS_METRES
 import geodesy.LatLon
 import geodesy.Vector3d
+import geodesy.ellipsoidal.Datum
+import geodesy.ellipsoidal.EllipsoidalPoint
+import geodesy.ellipsoidal.GeodeticPoint
+import geodesy.ellipsoidal.ReferenceFrame
 import geodesy.nvector.toNvector
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -27,6 +31,8 @@ import kotlin.test.fail
 
 /** Inputs or outputs recorded from the JavaScript library. */
 class Values(private val array: JsonArray) {
+    val size get() = array.size
+
     fun double(i: Int) = array[i].jsonPrimitive.double
     fun doubleOrNull(i: Int) = array[i].takeIf { it != JsonNull }?.jsonPrimitive?.double
     fun int(i: Int) = array[i].jsonPrimitive.int
@@ -37,7 +43,13 @@ class Values(private val array: JsonArray) {
     fun point(i: Int) = values(i).toPoint()
     fun points(i: Int) = array[i].jsonArray.map { Values(it.jsonArray).toPoint() }
     fun vector(i: Int) = values(i).run { Vector3d(double(0), double(1), double(2)) }
-    fun height(i: Int) = values(i).double(2)
+    fun datum(i: Int) = Datum.entries.single { it.name == string(i) }
+    fun datumOrWgs84(i: Int) = if (stringOrNull(i) == null) Datum.WGS84 else datum(i)
+    fun frame(i: Int) = ReferenceFrame.entries.single { it.label == string(i) }
+
+    /** A point [ lat, lon ] or [ lat, lon, height ]. */
+    fun geodetic(i: Int, datum: Datum = Datum.WGS84) =
+        values(i).run { GeodeticPoint(double(0), double(1), if (size > 2) double(2) else 0.0, datum) }
 
     private fun toPoint() = LatLon(double(0), double(1))
 }
@@ -95,7 +107,7 @@ fun bearingWithin(degrees: Double) = Comparison { actual, expected ->
 }
 
 fun vectorWithin(tolerance: Double) = Comparison { actual, expected ->
-    val (x, y, z) = expected.jsonArray.map { it.jsonPrimitive.double }
+    val (x, y, z) = expected.jsonArray.take(3).map { it.jsonPrimitive.double }
     val e = Vector3d(x, y, z)
     allowed(((actual as Vector3d) - e).length / max(1.0, e.length), tolerance)
 }
@@ -104,6 +116,15 @@ fun vectorWithin(tolerance: Double) = Comparison { actual, expected ->
 fun pointWithin(degrees: Double) = Comparison { actual, expected ->
     val e = Values(expected.jsonArray).run { LatLon(double(0), double(1)) }
     allowed(((actual as LatLon).toNvector() - e.toNvector()).length * 180 / PI, degrees)
+}
+
+/** A position [ lat, lon, height ], by the angular separation and the difference in height. */
+fun geodeticWithin(degrees: Double, metres: Double) = Comparison { actual, expected ->
+    val point = actual as EllipsoidalPoint
+    max(
+        pointWithin(degrees).error(LatLon(point.lat, point.lon), expected),
+        allowed(abs(point.height - Values(expected.jsonArray).double(2)), metres),
+    )
 }
 
 /** A list, with a comparison for each element. */

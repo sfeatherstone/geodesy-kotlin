@@ -1,5 +1,6 @@
 package geodesy
 
+import geodesy.ellipsoidal.EllipsoidalPoint
 import geodesy.internal.toFixed
 import org.junit.jupiter.api.DynamicTest
 import java.math.BigDecimal
@@ -58,6 +59,9 @@ fun toBrng(degrees: Double?, format: DmsFormat = D, decimals: Int = format.defau
 
 fun LatLon.toText(format: DmsFormat = D, decimals: Int = format.defaultDecimals) =
     format(format, decimals, separator = "")
+
+fun EllipsoidalPoint.toText(format: DmsFormat = D, decimals: Int = format.defaultDecimals, heightDecimals: Int? = null) =
+    format(format, decimals, heightDecimals, separator = "")
 
 /** As JavaScript's `toPrecision`: a number of significant digits, with an exponent if that is too few. */
 fun Double.toPrecision(digits: Int): String {
