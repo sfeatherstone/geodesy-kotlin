@@ -81,9 +81,37 @@ val eiffelTower = GeodeticPoint(48.8582, 2.2945)
 eiffelTower.toUtm()                                // 31 N 448252 5411933
 eiffelTower.toUtm().toMgrs()                       // 31U DQ 48251 11932
 Mgrs.parse("31U DQ 48251 11932").toUtm().toGeodeticPoint()  // 48.8582° N, 002.2945° E
-GeodeticPoint(52.65798, 1.71605).toOsGridRef()     // TG 51409 13177
-OsGridRef.parse("TG 51409 13177").toGeodeticPoint()  // 52.6580° N, 001.7160° E
 ```
+
+### From GPS to a UK grid reference, and back
+
+GPS gives WGS84 latitude and longitude, which is the default datum for `GeodeticPoint`. On Android these are
+`location.latitude` and `location.longitude`. The National Grid uses the OSGB36 datum, and the conversion is done for you
+in both directions.
+
+```kotlin
+import geodesy.ellipsoidal.*
+import geodesy.grid.*
+
+val gps = GeodeticPoint(51.500729, -0.124625)
+val gridRef = gps.toOsGridRef()
+
+gridRef                                     // TQ 30268 79643
+gridRef.format(digits = 6)                  // TQ 302 796
+gridRef.formatNumeric()                     // 530268.084,179643.899
+
+gridRef.toGeodeticPoint().formatNumeric(6)  // 51.500729, -0.124625
+OsGridRef.parse("TQ 30268 79643").toGeodeticPoint().formatNumeric(6)  // 51.500721, -0.124627
+```
+
+- **Accuracy:** converting between WGS84 and OSGB36 has an error of up to 3.5 metres (95%). Surveying needs Ordnance
+  Survey’s OSTN15 transformation, which isn’t included.
+- **Rounding:** a grid reference is the south-west corner of a square, 1 m across for 10 digits or 100 m for 6. Going back
+  from text gives that corner: here, 0.9 m or 81 m from where it started. An `OsGridRef` itself is precise to 1 mm.
+- **Height:** grid references don’t have one, so ignore the height of a point converted from one. `distanceTo` rejects
+  points with a height, so use `copy(height = 0.0)` first.
+- **Coverage:** points outside the grid, such as Paris, throw `IllegalArgumentException`. The grid is a rectangle around
+  Great Britain, so places such as Dublin and Calais convert too, but the results aren’t meaningful.
 
 ### Degrees
 

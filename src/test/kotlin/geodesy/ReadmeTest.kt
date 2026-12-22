@@ -22,6 +22,7 @@ import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 /** Runs the examples in README.md, and checks that they are the same as here. */
@@ -49,11 +50,35 @@ class ReadmeTest {
         example("31 N 448252 5411933") { eiffelTower.toUtm() }
         example("31U DQ 48251 11932") { eiffelTower.toUtm().toMgrs() }
         example("48.8582° N, 002.2945° E") { Mgrs.parse("31U DQ 48251 11932").toUtm().toGeodeticPoint() }
-        example("TG 51409 13177") { GeodeticPoint(52.65798, 1.71605).toOsGridRef() }
-        example("52.6580° N, 001.7160° E") { OsGridRef.parse("TG 51409 13177").toGeodeticPoint() }
+        val gps = GeodeticPoint(51.500729, -0.124625)
+        val gridRef = gps.toOsGridRef()
+        example("TQ 30268 79643") { gridRef }
+        example("TQ 302 796") { gridRef.format(digits = 6) }
+        example("530268.084,179643.899") { gridRef.formatNumeric() }
+        example("51.500729, -0.124625") { gridRef.toGeodeticPoint().formatNumeric(6) }
+        example("51.500721, -0.124627") { OsGridRef.parse("TQ 30268 79643").toGeodeticPoint().formatNumeric(6) }
         example("51.47788055555556") { Dms.parse("51° 28′ 40.37″ N") }
         example("051° 28′ 40″") { Dms.format(51.47788, DmsFormat.DEGREES_MINUTES_SECONDS) }
         example("NNE") { Dms.compassPoint(24.0) }
+    }
+
+    @TestFactory
+    fun `notes on grid references`() = cases {
+        val gps = GeodeticPoint(51.500729, -0.124625)
+        val gridRef = gps.toOsGridRef()
+
+        fun metresFrom(gridRef: OsGridRef) = gps.distanceTo(gridRef.toGeodeticPoint().copy(height = 0.0))!!
+        "rounding" {
+            assertEquals(0.9, metresFrom(OsGridRef.parse(gridRef.format(10))), 0.05)
+            assertEquals(81.0, metresFrom(OsGridRef.parse(gridRef.format(6))), 0.5)
+            assertEquals(0.0, metresFrom(gridRef), 0.003)
+        }
+        "height" { assertFailsWith<IllegalArgumentException> { gps.distanceTo(gridRef.toGeodeticPoint()) } }
+        "coverage" {
+            assertFailsWith<IllegalArgumentException> { GeodeticPoint(48.8582, 2.2945).toOsGridRef() }
+            GeodeticPoint(53.35, -6.26).toOsGridRef() // Dublin
+            GeodeticPoint(50.95, 1.85).toOsGridRef() // Calais
+        }
     }
 
     @Test
