@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kover)
     alias(libs.plugins.ktlint)
+    alias(libs.plugins.maven.publish)
 }
 
 group = "io.github.sfeatherstone.geodesy"
@@ -67,6 +68,43 @@ tasks.withType<KotlinJsTest>().configureEach {
 tasks.withType<KotlinNativeSimulatorTest>().configureEach {
     environment("SIMCTL_CHILD_GEODESY_REFERENCE", referenceDir.path) // the simulator removes the prefix
     inputs.dir(referenceDir)
+}
+
+// ---- publishing: gradle.properties turns on Maven Central and signing
+
+mavenPublishing {
+    pom {
+        name = "geodesy for Kotlin"
+        description = "Calculations with latitude and longitude: distances, bearings, datums, UTM, MGRS and OS grids"
+        inceptionYear = "2026"
+        url = "https://github.com/sfeatherstone/geodesy-kotlin"
+        licenses {
+            license {
+                name = "MIT License"
+                url = "https://opensource.org/license/mit"
+                distribution = "repo"
+            }
+        }
+        developers {
+            developer {
+                id = "sfeatherstone"
+                name = "Simon Featherstone"
+                url = "https://github.com/sfeatherstone"
+            }
+        }
+        contributors {
+            contributor {
+                name = "Chris Veness"
+                url = "https://github.com/chrisveness/geodesy"
+                roles = listOf("Author of the original JavaScript library")
+            }
+        }
+        scm {
+            url = "https://github.com/sfeatherstone/geodesy-kotlin"
+            connection = "scm:git:https://github.com/sfeatherstone/geodesy-kotlin.git"
+            developerConnection = "scm:git:ssh://git@github.com/sfeatherstone/geodesy-kotlin.git"
+        }
+    }
 }
 
 // ---- comparison data: results recorded from the original JavaScript library
