@@ -24,6 +24,6 @@ ktlint_standard_class-signature = disabled
 ktlint_standard_function-expression-body = disabled
 ktlint_standard_no-multi-spaces = disabled
 
-[src/test/**/*.kt]
+[src/*Test/**/*.kt]
 # Tests ported as tables, one case to a line.
 max_line_length = off

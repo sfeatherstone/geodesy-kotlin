@@ -1,7 +1,7 @@
 /*
  * Records results from the original JavaScript geodesy library, for the Kotlin comparison tests.
  *
- *   node reference/generate.mjs --source ../geodesy           write src/test/resources/reference/*.json
+ *   node reference/generate.mjs --source ../geodesy           write src/commonTest/resources/reference/*.json
  *   node reference/generate.mjs --source ../geodesy --check   compare against the recorded files instead
  *
  * Each file holds { function: [ { in: [ ... ], out: ... }, ... ] }. Points are [ lat, lon ] or
@@ -19,7 +19,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const args = process.argv.slice(2);
 const check = args.includes('--check');
 const source = resolve(args.includes('--source') ? args[args.indexOf('--source') + 1] : '../geodesy');
-const outDir = join(dirname(fileURLToPath(import.meta.url)), '../src/test/resources/reference');
+const outDir = join(dirname(fileURLToPath(import.meta.url)), '../src/commonTest/resources/reference');
 const SEED = 20261222;
 
 const load = file => import(pathToFileURL(join(source, file)).href);
@@ -293,6 +293,9 @@ record('nvector-spherical', 'isEnclosedBy', polygons.flatMap(p => [ [ near(p[0],
     (p, poly) => N(p).isEnclosedBy(poly.map(N)));
 record('nvector-spherical', 'areaOf', polygons.map(p => [ p, pick(radii) ]), (p, r) => LatLonN.areaOf(p.map(N), r));
 record('nvector-spherical', 'centreOf', polygons.map(p => [ p ]), p => ll(LatLonN.centreOf(p.map(N))));
+// the first vertex is more than 90° from the centre; the last input is a point known to be on the right side
+const wide = [ [ 19, -96.1 ], [ -33.3, -44 ], [ -41.9, -35.9 ], [ -49.1, 46 ], [ 12.9, 23.1 ], [ -8.4, -29.6 ] ];
+diverge('24-centre-of-wide-polygon', [ wide, [ wide[0], ...wide.slice(1).reverse() ] ].map(p => [ p, [ -31, -34.6 ] ]), p => ll(LatLonN.centreOf(p.map(N))));
 record('nvector-spherical', 'meanOf', times(200, () => [ times(2 + Math.floor(random() * 6), randomPoint) ]), p => ll(LatLonN.meanOf(p.map(N))));
 
 // ================================================================ ellipsoidal, datums

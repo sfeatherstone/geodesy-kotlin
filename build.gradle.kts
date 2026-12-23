@@ -1,10 +1,12 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
+import org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest
+import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTest
 
 plugins {
-    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kover)
     alias(libs.plugins.ktlint)
-    `java-library`
 }
 
 group = "geodesy"
@@ -14,31 +16,57 @@ kotlin {
     explicitApi()
     jvmToolchain(17)
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_17
         allWarningsAsErrors = true
     }
-}
+    // The public API is recorded in api/, and `check` fails if it differs.
+    @OptIn(ExperimentalAbiValidation::class)
+    abiValidation()
 
-java {
-    withSourcesJar()
+    jvm {
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_17
+        }
+    }
+    js {
+        nodejs() // where tests run: the library works in browsers too
+    }
+    iosArm64()
+    iosSimulatorArm64()
+
+    sourceSets {
+        // The library itself has no dependencies beyond the Kotlin standard library.
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.serialization.json)
+        }
+        jvmTest.dependencies {
+            implementation(project.dependencies.platform(libs.junit.bom))
+            implementation(libs.junit.jupiter)
+            runtimeOnly(libs.junit.platform.launcher)
+        }
+    }
 }
 
 ktlint {
     version = libs.versions.ktlint
 }
 
-dependencies {
-    // The library itself has no dependencies beyond the Kotlin standard library.
-    testImplementation(platform(libs.junit.bom))
-    testImplementation(libs.junit.jupiter)
-    testImplementation(libs.kotlin.test)
-    testImplementation(libs.kotlinx.serialization.json)
-    testRuntimeOnly(libs.junit.platform.launcher)
+tasks.named<Test>("jvmTest") {
+    useJUnitPlatform()
+    inputs.files("README.md", "README-java.md") // their examples are tested
 }
 
-tasks.test {
-    useJUnitPlatform()
-    inputs.file("README.md") // its examples are tested
+// other platforms don’t have resources, so their tests are told where to find the files
+val referenceDir = layout.projectDirectory.dir("src/commonTest/resources/reference").asFile
+
+tasks.withType<KotlinJsTest>().configureEach {
+    environment("GEODESY_REFERENCE", referenceDir.path)
+    inputs.dir(referenceDir)
+}
+
+tasks.withType<KotlinNativeSimulatorTest>().configureEach {
+    environment("SIMCTL_CHILD_GEODESY_REFERENCE", referenceDir.path) // the simulator removes the prefix
+    inputs.dir(referenceDir)
 }
 
 // ---- comparison data: results recorded from the original JavaScript library
