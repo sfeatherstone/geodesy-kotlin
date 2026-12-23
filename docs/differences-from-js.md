@@ -1,7 +1,7 @@
 # Differences from the JavaScript library
 
-This compares with geodesy 2.4.0, commit `3a4a503`. For everything else, `src/commonTest/kotlin/geodesy/reference` checks that
-results are the same.
+This compares with geodesy 2.4.0, commit `3a4a503`. For everything else,
+`src/commonTest/kotlin/io/github/sfeatherstone/geodesy/reference` checks that results are the same.
 
 ## Bugs fixed
 
@@ -21,7 +21,7 @@ here, other than for 11 and 12.
 | 9 | Spherical `distanceTo()` is `NaN` for some points on exactly opposite sides of the earth. | Half of the circumference. |
 | 10 | Spherical `destinationPoint()` throws an error for some destinations at a pole. | Gives the pole. |
 | 11 | `areaOf()` changes the caller’s array while it runs. | Lists are never changed. |
-| 12 | Spherical `areaOf()` is wrong if an edge of the polygon passes exactly over a pole. | **Not fixed.** `geodesy.nvector.areaOf` doesn’t have this problem. |
+| 12 | Spherical `areaOf()` is wrong if an edge of the polygon passes exactly over a pole. | **Not fixed.** `io.github.sfeatherstone.geodesy.nvector.areaOf` doesn’t have this problem. |
 | 13 | `Dms.toLocale()` and `Dms.fromLocale()` convert only the first number, so not the longitude of a point. | All numbers are converted. |
 | 14 | `toUtm()` at longitude 180° throws an error, for zone 61. | Zone 1, as for −180°. |
 | 15 | Points near 84°N at the edges of Svalbard’s wide zones can’t be converted to MGRS, as their northing is more than 9,329,006 m. | The limit is 9,331,738 m, the northing of the furthest such point. |

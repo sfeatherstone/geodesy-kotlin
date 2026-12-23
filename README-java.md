@@ -6,8 +6,8 @@ in Java. See the [README](README.md) for what the library does and which kind of
 It needs the Kotlin standard library, which Gradle and Maven add for you. You don’t need the Kotlin compiler or plugin.
 
 The library is also for other platforms, so the part for Java has its own name, `geodesy-kotlin-jvm`. Gradle finds that by
-itself from `geodesy:geodesy-kotlin`. Maven doesn’t, so there you will need to use `geodesy-kotlin-jvm` once the library is
-published.
+itself from `io.github.sfeatherstone.geodesy:geodesy-kotlin`. Maven doesn’t, so there you will need to use
+`geodesy-kotlin-jvm` once the library is published.
 
 ## Finding things
 
@@ -16,12 +16,12 @@ methods, with the point as the first argument: `distanceTo(cambridge, paris)`. T
 
 | Class | For |
 |---|---|
-| `geodesy.spherical.Spherical` | Distances, bearings, destinations, intersections, areas and rhumb lines on a sphere |
-| `geodesy.nvector.NvectorSpherical` | The same using vectors, with triangulation, trilateration, segments and enclosing polygons |
-| `geodesy.ellipsoidal.Ellipsoidal` | Accurate distances and bearings on an ellipsoid (Vincenty), and n-vectors |
-| `geodesy.grid.Grid` | Converting points to UTM and Ordnance Survey grid references |
-| `geodesy.ellipsoidal.EllipsoidalPoints` | Formatting a `GeodeticPoint` or `FramePoint` with fewer arguments. This one is only for Java |
-| `geodesy.Geodesy` | Paths, for intersections and distances from a path, and constants such as `METRES_PER_MILE` |
+| `io.github.sfeatherstone.geodesy.spherical.Spherical` | Distances, bearings, destinations, intersections, areas and rhumb lines on a sphere |
+| `io.github.sfeatherstone.geodesy.nvector.NvectorSpherical` | The same using vectors, with triangulation, trilateration, segments and enclosing polygons |
+| `io.github.sfeatherstone.geodesy.ellipsoidal.Ellipsoidal` | Accurate distances and bearings on an ellipsoid (Vincenty), and n-vectors |
+| `io.github.sfeatherstone.geodesy.grid.Grid` | Converting points to UTM and Ordnance Survey grid references |
+| `io.github.sfeatherstone.geodesy.ellipsoidal.EllipsoidalPoints` | Formatting a `GeodeticPoint` or `FramePoint` with fewer arguments. This one is only for Java |
+| `io.github.sfeatherstone.geodesy.Geodesy` | Paths, for intersections and distances from a path, and constants such as `METRES_PER_MILE` |
 
 Everything else is an ordinary method, constructor or constant: `gridRef.toGeodeticPoint()`, `Dms.parse(text)`,
 `Datum.OSGB36`. Properties have getters, such as `point.getLat()`.
@@ -33,11 +33,11 @@ Angles are in degrees and distances in metres. Text has a narrow space after eac
 ### On a sphere
 
 ```java
-import geodesy.LatLon;
-import geodesy.spherical.Spherical;
+import io.github.sfeatherstone.geodesy.LatLon;
+import io.github.sfeatherstone.geodesy.spherical.Spherical;
 
-import static geodesy.Geodesy.heading;
-import static geodesy.Geodesy.towards;
+import static io.github.sfeatherstone.geodesy.Geodesy.heading;
+import static io.github.sfeatherstone.geodesy.Geodesy.towards;
 
 LatLon cambridge = new LatLon(52.205, 0.119);
 LatLon paris = LatLon.parse("48°51′25″N, 002°21′04″E");
@@ -57,7 +57,7 @@ Math.round(Spherical.crossTrackDistanceTo(paris, towards(stansted, charlesDeGaul
 ### On an ellipsoid
 
 ```java
-import geodesy.ellipsoidal.*;
+import io.github.sfeatherstone.geodesy.ellipsoidal.*;
 
 GeodeticPoint landsEnd = new GeodeticPoint(50.06632, -5.71475);
 GeodeticPoint johnOGroats = new GeodeticPoint(58.64402, -3.07009);
@@ -72,10 +72,10 @@ landsEnd.toCartesian();                                    // [4081822,-408481,4
 The [notes in the README](README.md#from-gps-to-a-uk-grid-reference-and-back) about accuracy apply here too.
 
 ```java
-import geodesy.ellipsoidal.EllipsoidalPoints;
-import geodesy.ellipsoidal.GeodeticPoint;
-import geodesy.grid.Grid;
-import geodesy.grid.OsGridRef;
+import io.github.sfeatherstone.geodesy.ellipsoidal.EllipsoidalPoints;
+import io.github.sfeatherstone.geodesy.ellipsoidal.GeodeticPoint;
+import io.github.sfeatherstone.geodesy.grid.Grid;
+import io.github.sfeatherstone.geodesy.grid.OsGridRef;
 
 GeodeticPoint gps = new GeodeticPoint(51.500729, -0.124625);
 OsGridRef gridRef = Grid.toOsGridRef(gps);
@@ -91,8 +91,8 @@ EllipsoidalPoints.formatNumeric(parsed.toGeodeticPoint(), 6);     // 51.500721, 
 ### Degrees
 
 ```java
-import geodesy.Dms;
-import geodesy.DmsFormat;
+import io.github.sfeatherstone.geodesy.Dms;
+import io.github.sfeatherstone.geodesy.DmsFormat;
 
 Dms.parse("51° 28′ 40.37″ N");                           // 51.47788055555556
 Dms.format(51.47788, DmsFormat.DEGREES_MINUTES_SECONDS); // 051° 28′ 40″

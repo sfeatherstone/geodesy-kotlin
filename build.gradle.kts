@@ -9,7 +9,7 @@ plugins {
     alias(libs.plugins.ktlint)
 }
 
-group = "geodesy"
+group = "io.github.sfeatherstone.geodesy"
 version = "0.1.0"
 
 kotlin {

@@ -3,8 +3,8 @@
 Known bugs that haven't been fixed. They were found by a review of commit `b2034af` in December 2026, and each was
 reproduced by running the code at that commit.
 
-- Paths are under `src/commonMain/kotlin/geodesy/` unless they start with `src/`. Line numbers were right when this was
-  written and will drift, so functions are named too.
+- Paths are under `src/commonMain/kotlin/io/github/sfeatherstone/geodesy/` unless they start with `src/`. Line numbers were
+  right when this was written and will drift, so functions are named too.
 - The suggested fixes are the review's. Except where stated, they haven't been tried here.
 - Remove an entry when it is fixed.
 
@@ -182,7 +182,8 @@ is a wrong place instead of null or an exception, and `FramePoint` can't read ba
 - **Fix:** match the whole text against what is allowed (numbers with units, exponents, and a direction letter or word),
   and return null for anything else.
 - **Test to correct:** `NGS Data Sheet Meades Ranch` in
-  `src/commonTest/kotlin/geodesy/ellipsoidal/FramePointTest.kt:79` expects the wrong sign because of this.
+  `src/commonTest/kotlin/io/github/sfeatherstone/geodesy/ellipsoidal/FramePointTest.kt:79` expects the wrong sign because of
+  this.
 
 ### 12. A final "s" is always read as south
 
@@ -248,4 +249,4 @@ Android's `\d` matches digits in any script, such as Bengali or Arabic, but `toD
 | `grid/Utm.kt:269`, `zoneOf` | Still throws "zone 61" at longitude 179.99999999999997°. |
 | `grid/Utm.kt:300`, `Krüger` | The class name breaks builds on Linux without a UTF-8 locale. |
 | `grid/OsGridRef.kt:167`, `grid/Utm.kt:224`, `grid/Mgrs.kt:120` | Grid references pasted with no-break spaces are rejected. |
-| `src/commonTest/kotlin/geodesy/reference/ReferenceTest.kt:169`, `matches JavaScript` | A NaN result passes the comparison, as `NaN > 1.0` is false. |
+| `src/commonTest/kotlin/io/github/sfeatherstone/geodesy/reference/ReferenceTest.kt:169`, `matches JavaScript` | A NaN result passes the comparison, as `NaN > 1.0` is false. |

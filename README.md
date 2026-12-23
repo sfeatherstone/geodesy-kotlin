@@ -10,8 +10,8 @@ see [differences from the JavaScript library](docs/differences-from-js.md).
 
 It depends only on the Kotlin standard library. It isn’t published to a repository yet. To use it from another Gradle build
 on the same machine, add `includeBuild("../geodesy-kotlin")` to its `settings.gradle.kts`, and
-`implementation("geodesy:geodesy-kotlin")` to its dependencies. In a multiplatform project, that goes in the dependencies of
-`commonMain`.
+`implementation("io.github.sfeatherstone.geodesy:geodesy-kotlin")` to its dependencies. In a multiplatform project, that goes
+in the dependencies of `commonMain`.
 
 ## Platforms
 
@@ -27,19 +27,20 @@ results, other than differences in rounding that are far too small to matter.
 
 - **Locales:** `DmsLocale`, which converts numbers to and from the separators of a locale, is only for the JVM and Android.
   Elsewhere, give the separators to `Dms.toSeparators` and `Dms.fromSeparators`.
-- **Swift:** `geodesy.spherical` and `geodesy.nvector` have functions with the same names, and Swift can’t tell which package
-  they are from. It sees both `distanceTo(point:radius:)` and `distanceTo(point:radius_:)`, for example. To call the
-  library from Swift, write Kotlin functions with distinct names for the calculations you need, and call those.
+- **Swift:** `io.github.sfeatherstone.geodesy.spherical` and `io.github.sfeatherstone.geodesy.nvector` have functions with
+  the same names, and Swift can’t tell which package they are from. It sees both `distanceTo(point:radius:)` and
+  `distanceTo(point:radius_:)`, for example. To call the library from Swift, write Kotlin functions with distinct names for
+  the calculations you need, and call those.
 
 ## Which import?
 
 | For | Use |
 |---|---|
-| Distances, bearings, destinations, intersections, areas and rhumb lines on a sphere (accurate to about 0.3%) | `LatLon` with functions from `geodesy.spherical` |
-| The same using vectors, with triangulation, trilateration, segments and enclosing polygons, but no rhumb lines | `LatLon` with functions from `geodesy.nvector` |
-| Heights, datums, cartesian coordinates, and distances accurate to a millimetre | `GeodeticPoint` from `geodesy.ellipsoidal` |
-| Modern reference frames (ITRF, ETRF, NAD83…) that change with time | `FramePoint` from `geodesy.ellipsoidal` |
-| UTM, MGRS and Ordnance Survey grid references | `geodesy.grid` |
+| Distances, bearings, destinations, intersections, areas and rhumb lines on a sphere (accurate to about 0.3%) | `LatLon` with functions from `io.github.sfeatherstone.geodesy.spherical` |
+| The same using vectors, with triangulation, trilateration, segments and enclosing polygons, but no rhumb lines | `LatLon` with functions from `io.github.sfeatherstone.geodesy.nvector` |
+| Heights, datums, cartesian coordinates, and distances accurate to a millimetre | `GeodeticPoint` from `io.github.sfeatherstone.geodesy.ellipsoidal` |
+| Modern reference frames (ITRF, ETRF, NAD83…) that change with time | `FramePoint` from `io.github.sfeatherstone.geodesy.ellipsoidal` |
+| UTM, MGRS and Ordnance Survey grid references | `io.github.sfeatherstone.geodesy.grid` |
 | Parsing and formatting degrees | `Dms` |
 
 ## Examples
@@ -50,8 +51,8 @@ Angles are in degrees and distances in metres. Text has a narrow space after eac
 ### On a sphere
 
 ```kotlin
-import geodesy.LatLon
-import geodesy.spherical.*
+import io.github.sfeatherstone.geodesy.LatLon
+import io.github.sfeatherstone.geodesy.spherical.*
 
 val cambridge = LatLon(52.205, 0.119)
 val paris = LatLon.parse("48°51′25″N, 002°21′04″E")
@@ -65,8 +66,8 @@ cambridge.destinationPoint(7794.0, 300.7)        // 52.2407° N, 000.0206° E
 Paths are either towards a point, or on a bearing:
 
 ```kotlin
-import geodesy.heading
-import geodesy.towards
+import io.github.sfeatherstone.geodesy.heading
+import io.github.sfeatherstone.geodesy.towards
 
 val stansted = LatLon(51.8853, 0.2545)
 val charlesDeGaulle = LatLon(49.0034, 2.5735)
@@ -78,7 +79,7 @@ LatLon(53.2611, -0.7972).crossTrackDistanceTo(LatLon(53.3206, -1.7297) towards L
 ### On an ellipsoid
 
 ```kotlin
-import geodesy.ellipsoidal.*
+import io.github.sfeatherstone.geodesy.ellipsoidal.*
 
 val landsEnd = GeodeticPoint(50.06632, -5.71475)
 val johnOGroats = GeodeticPoint(58.64402, -3.07009)
@@ -93,7 +94,7 @@ FramePoint(51.47788, -0.00147, frame = ReferenceFrame.ITRF2000).toFrame(Referenc
 ### Grid references
 
 ```kotlin
-import geodesy.grid.*
+import io.github.sfeatherstone.geodesy.grid.*
 
 val eiffelTower = GeodeticPoint(48.8582, 2.2945)
 
@@ -109,8 +110,8 @@ GPS gives WGS84 latitude and longitude, which is the default datum for `Geodetic
 in both directions.
 
 ```kotlin
-import geodesy.ellipsoidal.*
-import geodesy.grid.*
+import io.github.sfeatherstone.geodesy.ellipsoidal.*
+import io.github.sfeatherstone.geodesy.grid.*
 
 val gps = GeodeticPoint(51.500729, -0.124625)
 val gridRef = gps.toOsGridRef()
@@ -135,8 +136,8 @@ OsGridRef.parse("TQ 30268 79643").toGeodeticPoint().formatNumeric(6)  // 51.5007
 ### Degrees
 
 ```kotlin
-import geodesy.Dms
-import geodesy.DmsFormat
+import io.github.sfeatherstone.geodesy.Dms
+import io.github.sfeatherstone.geodesy.DmsFormat
 
 Dms.parse("51° 28′ 40.37″ N")                                      // 51.47788055555556
 Dms.format(51.47788, DmsFormat.DEGREES_MINUTES_SECONDS)            // 051° 28′ 40″
@@ -162,9 +163,9 @@ examples.
 
 | JavaScript | Kotlin |
 |---|---|
-| `import LatLon from 'latlon-spherical.js'` | `import geodesy.LatLon`, `import geodesy.spherical.*` |
-| `import LatLon from 'latlon-nvector-spherical.js'` | `import geodesy.LatLon`, `import geodesy.nvector.*` |
-| `import LatLon from 'latlon-ellipsoidal-*.js'` | `import geodesy.ellipsoidal.*` |
+| `import LatLon from 'latlon-spherical.js'` | `import io.github.sfeatherstone.geodesy.LatLon`, `import io.github.sfeatherstone.geodesy.spherical.*` |
+| `import LatLon from 'latlon-nvector-spherical.js'` | `import io.github.sfeatherstone.geodesy.LatLon`, `import io.github.sfeatherstone.geodesy.nvector.*` |
+| `import LatLon from 'latlon-ellipsoidal-*.js'` | `import io.github.sfeatherstone.geodesy.ellipsoidal.*` |
 | `new LatLon(52, 0, 10, LatLon.datums.OSGB36)` | `GeodeticPoint(52.0, 0.0, 10.0, Datum.OSGB36)` |
 | `p.toString('dms', 2)` | `p.format(DmsFormat.DEGREES_MINUTES_SECONDS, 2)` |
 | `p.toString('n')` | `p.formatNumeric()` |
