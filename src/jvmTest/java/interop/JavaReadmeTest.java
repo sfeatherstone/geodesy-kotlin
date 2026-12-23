@@ -1,12 +1,12 @@
 package interop;
 
-import geodesy.Dms;
-import geodesy.DmsFormat;
-import geodesy.LatLon;
-import geodesy.ellipsoidal.*;
-import geodesy.grid.Grid;
-import geodesy.grid.OsGridRef;
-import geodesy.spherical.Spherical;
+import io.github.sfeatherstone.geodesy.Dms;
+import io.github.sfeatherstone.geodesy.DmsFormat;
+import io.github.sfeatherstone.geodesy.LatLon;
+import io.github.sfeatherstone.geodesy.ellipsoidal.*;
+import io.github.sfeatherstone.geodesy.grid.Grid;
+import io.github.sfeatherstone.geodesy.grid.OsGridRef;
+import io.github.sfeatherstone.geodesy.spherical.Spherical;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -14,8 +14,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.regex.Pattern;
 
-import static geodesy.Geodesy.heading;
-import static geodesy.Geodesy.towards;
+import static io.github.sfeatherstone.geodesy.Geodesy.heading;
+import static io.github.sfeatherstone.geodesy.Geodesy.towards;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

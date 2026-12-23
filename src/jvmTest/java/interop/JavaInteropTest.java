@@ -1,18 +1,18 @@
 package interop;
 
-import geodesy.*;
-import geodesy.ellipsoidal.*;
-import geodesy.grid.*;
-import geodesy.nvector.NvectorSpherical;
-import geodesy.nvector.Range;
-import geodesy.spherical.Spherical;
+import io.github.sfeatherstone.geodesy.*;
+import io.github.sfeatherstone.geodesy.ellipsoidal.*;
+import io.github.sfeatherstone.geodesy.grid.*;
+import io.github.sfeatherstone.geodesy.nvector.NvectorSpherical;
+import io.github.sfeatherstone.geodesy.nvector.Range;
+import io.github.sfeatherstone.geodesy.spherical.Spherical;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Locale;
 
-import static geodesy.Geodesy.heading;
-import static geodesy.Geodesy.towards;
+import static io.github.sfeatherstone.geodesy.Geodesy.heading;
+import static io.github.sfeatherstone.geodesy.Geodesy.towards;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Uses the library as Java code would, from another package. Results are checked in detail by the Kotlin tests. */
